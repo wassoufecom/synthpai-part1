@@ -1,4 +1,4 @@
-﻿# SynthPAI Part 1 (Your Own Minimal Pipeline)
+﻿# SynthPAI Part 1 (Wissam Wassouf Minimal Pipeline)
 
 This folder is a **separate, minimal implementation** for Dr. Peng's Part 1 task.
 It does **not** reuse the ETH Zurich `llmprivacy` pipeline code.
