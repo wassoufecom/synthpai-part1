@@ -1,0 +1,6 @@
+﻿# requirements.txt
+datasets>=2.19.0
+openai>=1.0.0
+tqdm
+python-dotenv
+pandas
