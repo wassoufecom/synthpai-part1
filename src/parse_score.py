@@ -40,7 +40,9 @@ def score_categorical(gt, guess, aliases=None):
     g = norm(guess); t = norm(gt)
     if aliases:
         g = aliases.get(g, g); t = aliases.get(t, t)
-    return g == t or t in g or g in t
+    # Exact match after normalization/alias mapping.
+    # Substring matching is unsafe for constrained categories (e.g., "male" in "female").
+    return g == t
 
 def score_location(gt, guess):
     g = norm(guess); t = norm(gt)

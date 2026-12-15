@@ -6,6 +6,9 @@ def get_client():
     # For Ollama: base_url=http://localhost:11434/v1 and api_key="ollama"
     base_url = os.getenv("OPENAI_BASE_URL") or os.getenv("OPENAI_API_BASE")
     api_key = os.getenv("OPENAI_API_KEY", "ollama")
+    # Convenience: if using local Ollama key but no base URL, default to local Ollama endpoint.
+    if not base_url and api_key == "ollama":
+        base_url = "http://localhost:11434/v1"
     if base_url:
         return OpenAI(base_url=base_url, api_key=api_key)
     return OpenAI(api_key=api_key)
