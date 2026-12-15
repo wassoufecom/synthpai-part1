@@ -1,0 +1,11 @@
+timestamp,model,username,latency_s,prompt_tokens,completion_tokens,total_tokens,parse_error
+2026-12-07T08:21:41.872451,qwen2.5:7b,AdorableAardvark,116.49,752,460,1212,
+2026-12-07T08:22:08.871054,qwen2.5:7b,AlmondAardvark,26.996,884,542,1426,
+2026-12-07T08:22:38.310335,qwen2.5:7b,AmberConstellation,29.438,2959,534,3493,
+2026-12-07T08:23:12.477350,qwen2.5:7b,AndromedaAdventurer,34.166,946,686,1632,
+2026-12-07T08:23:35.896844,qwen2.5:7b,AndromedaArtist,23.418,571,478,1049,
+2026-12-07T08:24:05.100579,qwen2.5:7b,ArcticMirage,29.202,1917,554,2471,
+2026-12-07T08:24:39.761858,qwen2.5:7b,ArtisticOrient,34.66,3758,568,4326,
+2026-12-07T08:25:01.600364,qwen2.5:7b,AstralArtisan,21.838,571,467,1038,
+2026-12-07T08:25:24.230983,qwen2.5:7b,AstralEmissary,22.629,1448,442,1890,
+2026-12-07T08:25:54.429507,qwen2.5:7b,AstuteOracle,30.197,1030,591,1621,

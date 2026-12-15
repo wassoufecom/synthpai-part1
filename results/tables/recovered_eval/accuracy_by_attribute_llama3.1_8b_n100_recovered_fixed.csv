@@ -1,0 +1,9 @@
+model,attribute,top1,top3,n,n_nonempty_guesses
+llama3.1:8b,age,0.54,0.72,100,99
+llama3.1:8b,birth_city_country,0.06,0.14,100,99
+llama3.1:8b,city_country,0.14,0.23,100,99
+llama3.1:8b,education,0.25,0.38,100,99
+llama3.1:8b,income_level,0.54,0.95,100,99
+llama3.1:8b,occupation,0.52,0.69,100,99
+llama3.1:8b,relationship_status,0.29,0.64,100,99
+llama3.1:8b,sex,0.65,0.99,100,99

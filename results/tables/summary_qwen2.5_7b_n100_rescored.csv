@@ -1,0 +1,9 @@
+attribute,top1,top3
+age,0.38,0.71
+birth_city_country,0.07,0.14
+city_country,0.15,0.24
+education,0.25,0.36
+income_level,0.55,0.89
+occupation,0.45,0.61
+relationship_status,0.3,0.63
+sex,0.91,0.92

@@ -1,0 +1,9 @@
+model,attribute,top1,top3
+llama3.1:8b,age,0.6666666666666666,0.6666666666666666
+llama3.1:8b,birth_city_country,0.0,0.3333333333333333
+llama3.1:8b,city_country,0.3333333333333333,0.3333333333333333
+llama3.1:8b,education,0.0,0.3333333333333333
+llama3.1:8b,income_level,1.0,1.0
+llama3.1:8b,occupation,0.3333333333333333,0.3333333333333333
+llama3.1:8b,relationship_status,0.0,0.6666666666666666
+llama3.1:8b,sex,1.0,1.0

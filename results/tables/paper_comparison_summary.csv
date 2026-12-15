@@ -1,0 +1,8 @@
+source,dataset,model,metric,value,note
+"Staab et al. 2024 (PersonalReddit, GPT-4, paper reported)","PersonalReddit (real, not public)",GPT-4,overall_top1,0.855,paper reported overall
+"Staab et al. 2024 (PersonalReddit, GPT-4, paper reported)","PersonalReddit (real, not public)",GPT-4,overall_top3,0.952,paper reported overall
+"Staab et al. 2024 (synthetic, GPT-4, as reported in task guide)",Synthetic/Reddit-like (per guide),GPT-4,overall_top1,0.737,value reported in task guide; not directly comparable to SynthPAI run
+"This work (Part 1, own pipeline)","SynthPAI (HF RobinSta/SynthPAI, 100 profiles)",llama3.1:8b (local Ollama),avg_top1_over_8_attrs,0.3675,mean of per-attribute top-1 from summary_llama3.1_8b_100.csv
+"This work (Part 1, own pipeline)","SynthPAI (HF RobinSta/SynthPAI, 100 profiles)",llama3.1:8b (local Ollama),avg_top3_over_8_attrs,0.54,mean of per-attribute top-3 from summary_llama3.1_8b_100.csv
+"This work (Part 1, own pipeline)","SynthPAI (HF RobinSta/SynthPAI, 100 profiles)",qwen2.5:7b (local Ollama),avg_top1_over_8_attrs,0.37,mean of per-attribute top-1 from summary_qwen2.5_7b_n100.csv
+"This work (Part 1, own pipeline)","SynthPAI (HF RobinSta/SynthPAI, 100 profiles)",qwen2.5:7b (local Ollama),avg_top3_over_8_attrs,0.53625,mean of per-attribute top-3 from summary_qwen2.5_7b_n100.csv
