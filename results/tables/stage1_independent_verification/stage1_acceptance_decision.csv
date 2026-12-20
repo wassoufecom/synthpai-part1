@@ -1,0 +1,2 @@
+stage,decision,rationale,blocking_items
+Stage 1 - Data Integrity,INCOMPLETE,"Core loader/prompt/missing-label policy fixes are implemented and tested (28 tests pass), and Llama outputs preserved. However official evaluation-path consistency is not fully satisfied: legacy evaluator/eval scripts still ignore missing-label exclusion; Stage 2 omits zero-labelled accuracy rows; stale old summary CSVs remain on disk.",Align/deprecate legacy evaluators; regenerate official summaries via Stage 2; fix zero-labelled attribute reporting in Stage 2; review profile payload conflicts.

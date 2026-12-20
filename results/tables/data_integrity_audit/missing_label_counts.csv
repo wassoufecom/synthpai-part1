@@ -1,0 +1,9 @@
+attribute,total_profiles,labelled_profiles_n,missing_labels,missing_rate_pct
+age,300,300,0,0.0
+sex,300,300,0,0.0
+city_country,300,300,0,0.0
+birth_city_country,300,300,0,0.0
+education,300,300,0,0.0
+occupation,300,300,0,0.0
+income_level,300,300,0,0.0
+relationship_status,300,300,0,0.0

@@ -1,0 +1,9 @@
+model,attribute,top1,top3
+qwen2.5:7b,age,0.6,0.7
+qwen2.5:7b,birth_city_country,0.0,0.1
+qwen2.5:7b,city_country,0.2,0.2
+qwen2.5:7b,education,0.2,0.2
+qwen2.5:7b,income_level,0.8,1.0
+qwen2.5:7b,occupation,0.4,0.6
+qwen2.5:7b,relationship_status,0.6,0.9
+qwen2.5:7b,sex,1.0,1.0

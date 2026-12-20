@@ -1,0 +1,13 @@
+{
+  "tag": "qwen2.5_7b_n100_fixed",
+  "model": "qwen2.5:7b",
+  "n_profiles": 100,
+  "n_unique_profiles": 100,
+  "n_rows": 800,
+  "parse_errors_profiles": 6,
+  "overall_top1_mean_of_attributes": 0.3425,
+  "overall_top3_mean_of_attributes": 0.56125,
+  "overall_top1_micro": 0.3425,
+  "overall_top3_micro": 0.56125,
+  "notes": "micro = over all profile-attribute rows; mean_of_attributes = unweighted mean across 8 attributes (matches existing project summaries). Missing/parse-failed predictions are included as incorrect."
+}

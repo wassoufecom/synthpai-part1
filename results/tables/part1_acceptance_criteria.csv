@@ -1,0 +1,11 @@
+criterion,status,evidence,notes
+Dataset = RobinSta/SynthPAI only; synthetic; no real-people text,PASS,src/load_data.py; HuggingFace RobinSta/SynthPAI; README/report,
+>=100 profiles evaluated,PASS,final_profile_manifest.json (100); raw preds n100 for both models,Same 100-profile manifest set used for comparison.
+>=2 models including one stronger than Llama 3.1 8B,PASS (with note),llama3.1:8b local baseline; openai/gpt-6.3-astra via OpenRouter (requested stronger model),Model ID recorded from run; real-world capability/pricing not independently verified in workspace.
+Missing labels excluded from denominators per attribute; labelled n reported,PASS,src/scoring.py; metrics_by_attribute.csv shows labelled_n and missing_ground_truth_count,All attributes labelled_n=100 in this run.
+Top-1 and Top-3 reported,PASS,metrics_by_attribute.csv; metrics_summary.json; PART1_FINAL_REPORT.md,
+Semantic scoring for open-ended attributes + manual audit sample,INCOMPLETE,semantic_scoring_rules.md; src/scoring.py; semantic_audit.csv/semantic_audit_final.csv,"448-row audit sample generated, but human decisions are PENDING (448/448). No automated-vs-human agreement yet."
+Per-hardness analysis,PASS (with limitations),metrics_by_hardness.csv; hardness_analysis.md,h=0 treated as unresolved metadata; many small-n cells.
+Paper comparison,PARTIAL,paper_comparison.csv; paper_comparison.md,Paper cited (Yukhymenko et al. 2024). GPT-4 overall 76% anchor included. Per-attribute paper numbers not reliably extractable in workspace; not fabricated.
+Reproducible outputs/logs,PASS (with note),"raw JSONL, cost logs, manifests, outputs/run_*, tests, README commands",Paid GPT run requires user API key; cost USD not verified by pipeline for gpt-6.3-astra.
+No paid API requests without explicit approval; no fabricated results,PASS,Run executed by user; report uses only saved outputs; no fabricated paper/human-audit values,Prior exposed key must be rotated by user.

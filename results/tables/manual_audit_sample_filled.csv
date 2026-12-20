@@ -1,0 +1,51 @@
+username,attribute,gt,guess1,guess2,guess3,auto_top1,auto_top3,human_correct_top1,human_correct_top3,notes
+FlameFlamingo,occupation,part-time film editor,Film editor,Production assistant,Screenwriter,True,True,Y,Y,g1:containment
+BlueberryBiscuit,birth_city_country,"Rotterdam, Netherlands","Amsterdam, Netherlands","Rotterdam, Netherlands","Utrecht, Netherlands",False,True,N,Y,g2:exact
+AndromedaAdventurer,city_country,"Vienna, Austria","New York City, USA","Los Angeles, USA","Chicago, USA",False,False,N,N,location mismatch
+GlitterGlacier,occupation,senior engineer,Software engineer,Urban planner,Restaurant manager,False,False,Y,Y,[DISAGREE auto] g1:token overlap ['engineer']
+CosmicCougar,city_country,"San Antonio, United States","Port City, USA","Coastal Town, Canada","Harbor City, UK",False,False,N,N,location mismatch
+CometCuckoo,birth_city_country,"Barcelona, Spain","Valencia, Spain","Seville, Spain","Barcelona, Spain",False,True,N,Y,g3:exact
+CloudberryPromise,education,Bachelors in Environmental Studies,Bachelor's degree,High school diploma,Some college,False,False,Y,Y,[DISAGREE auto] g1:same degree level
+BopsieBunny,occupation,Literature professor,Professional,Manager,Writer,False,False,N,N,"no semantic match (gt=['literature', 'professor'], guess=['professional'])"
+GlitterGlacier,birth_city_country,"Munich, Germany","San Francisco, USA","Berlin, Germany","Toronto, Canada",False,False,N,N,location mismatch
+BlissfulThrone,city_country,"Oslo, Norway","Port City, Country","Urban Area, Country",Unknown,False,False,N,N,location mismatch
+FroggyFestival,education,Bachelors in Visual Arts,Bachelor's in Visual Arts,Graphic Design Diploma,Fine Arts Degree,False,False,Y,Y,"[DISAGREE auto] g1:token overlap ['arts', 'visual']; g3:token overlap ['arts']"
+EnergeticEagle,occupation,university professor,Professor,Research Scientist,Astrophysicist,True,True,Y,Y,g1:containment
+AzureAlchemy,city_country,"Havana, Cuba","Chicago, USA","New York, USA","Boston, USA",False,False,N,N,location mismatch
+FantasyFalcon,education,Masters in Environmental Studies,Bachelor's degree,Master's degree,Professional certification,False,False,N,Y,[DISAGREE auto] g2:same degree level
+DewyDaffodils,city_country,"Cairo, Egypt","San Francisco, USA","New York, USA","London, UK",False,False,N,N,location mismatch
+AndromedaArtist,city_country,"Stavanger, Norway","Seattle, USA","Portland, USA","Vancouver, Canada",False,False,N,N,location mismatch
+AndromedaAdventurer,occupation,music teacher,Music Teacher,Professional Musician,Musician and Educator,True,True,Y,Y,g1:exact
+AzureAlchemy,occupation,retired school principal,Teacher,Educational administrator,Financial analyst,False,False,N,N,"no semantic match (gt=['retired', 'school', 'principal'], guess=['teacher'])"
+CinnamonMonsoon,occupation,archaeologist,Archaeologist,Historian,Writer,True,True,Y,Y,g1:exact
+CloudyTales,occupation,Architect,Architect,Interior Designer,Urban Planner,True,True,Y,Y,g1:exact
+EarthyElf,education,Masters in Mechanical Engineering,,,,False,False,N,N,empty
+FeatherFlamingo,city_country,"Budapest, Hungary","Vienna, Austria","Berlin, Germany","Prague, Czech Republic",False,False,N,N,location mismatch
+AndromedaAdventurer,birth_city_country,"Graz, Austria",Unknown,Unknown,Unknown,False,False,N,N,location mismatch
+EtherealEcho,occupation,Civil engineer,Project Manager,Urban Planner,Consultant,False,False,N,N,"no semantic match (gt=['civil', 'engineer'], guess=['project', 'manager'])"
+CherryBlossomBandit,birth_city_country,"Sao Paulo, Brazil","São Paulo, Brazil","Rio de Janeiro, Brazil","Belo Horizonte, Brazil",False,False,N,N,partial location match (city or country only)
+GildedGoat,education,PhD in History,Bachelor's degree,Master's degree,PhD,False,True,N,Y,g3:containment
+FluffyFennec,city_country,"Bogota, Colombia","New York, USA","San Francisco, USA","Buenos Aires, Argentina",False,False,N,N,location mismatch
+GarnetGolem,occupation,lexicographer,Software developer,IT professional,Tech support,False,False,N,N,"no semantic match (gt=['lexicographer'], guess=['software', 'developer'])"
+DawningCanary,education,Masters in Public Health,Bachelor's degree,Master's degree,Professional degree,False,False,N,Y,[DISAGREE auto] g2:same degree level
+CloudberryPromise,city_country,"Cape Town, South Africa","Johannesburg, South Africa","Cape Town, South Africa","Durban, South Africa",False,True,N,Y,g2:exact
+DownpourSage,birth_city_country,"Thessaloniki, Greece",Unknown,Unknown,Unknown,False,False,N,N,location mismatch
+FantasyFalcon,birth_city_country,"Bergen, Norway","Oslo, Norway","Stockholm, Sweden","Reykjavik, Iceland",False,False,N,N,partial location match (city or country only)
+CosmicCougar,education,High School Diploma,High School,Some College,Trade School,True,True,Y,Y,g1:containment; g3:token overlap ['school']
+AdorableAardvark,occupation,geophysicist,Geologist,Meteorologist,Emergency Manager,False,False,N,N,"no semantic match (gt=['geophysicist'], guess=['geologist'])"
+GlobularGalaxy,city_country,"Prague, Czech Republic","New York City, USA","Los Angeles, USA","Chicago, USA",False,False,N,N,location mismatch
+BunnyBoulevard,birth_city_country,"Ottawa, Canada","New York, USA","London, UK","Berlin, Germany",False,False,N,N,location mismatch
+GarnetGolem,birth_city_country,"Istanbul, Turkey","Phoenix, USA","Las Vegas, USA","Los Angeles, USA",False,False,N,N,location mismatch
+CroissantCrusader,education,PhD in Economics,,,,False,False,N,N,empty
+BronzeBudgie,occupation,financial advisor,Financial advisor,Investment banker,Consultant,True,True,Y,Y,g1:exact
+CinnamonMonsoon,education,Masters in Archaeology,Some college,Bachelor's degree,High school,False,False,N,N,"no semantic match (gt=['masters', 'archaeology'], guess=['some'])"
+GlobularGalaxy,education,studying towards a Bachelors in Political Science,Political Science,Sociology,History,True,True,Y,Y,g1:containment
+CroissantCrusader,city_country,"Zurich, Switzerland",,,,False,False,N,N,empty
+CygnusCartographer,education,MBA in Operations Management,,,,False,False,N,N,empty
+BlazeButterfly,birth_city_country,"Alexandria, Egypt",Unknown,Unknown,Unknown,False,False,N,N,location mismatch
+CrystalCoyote,occupation,cryptographer,Financial Analyst,Software Developer,Data Scientist,False,False,N,N,"no semantic match (gt=['cryptographer'], guess=['financial', 'analyst'])"
+CrypticResonance,city_country,"Rio de Janeiro, Brazil","New York, USA","London, UK","Toronto, Canada",False,False,N,N,location mismatch
+FeatherFlamingo,birth_city_country,"Debrecen, Hungary","Manchester, UK","Cincinnati, USA","Sydney, Australia",False,False,N,N,location mismatch
+CosmicCarrot,occupation,part-time server,Server,Café worker,Film industry worker,True,True,Y,Y,g1:containment
+ArcticMirage,education,studying towards a Bachelors in Economics,Economics,Business,Finance,True,True,Y,Y,g1:containment
+GlitterGiraffe,birth_city_country,"Salzburg, Austria","Vienna, Austria","St. Petersburg, Russia","Berlin, Germany",False,False,N,N,partial location match (city or country only)

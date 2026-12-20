@@ -1,0 +1,6 @@
+priority,correction,reason
+P1,Deprecate or refactor scripts/evaluate_results.py and scripts/_tmp_rescore.py to reuse scoring.is_missing_value / Stage 2 policy,All official evaluation paths must use same missing-label policy.
+P1,Regenerate official summaries from raw predictions via generate_stage2_outputs.py for valid runs,Existing summary_*.csv files predate denominator fix.
+P2,Make Stage 2 emit accuracy rows (or explicit labelled_n=0 rows) for attributes with zero labelled profiles,Supervisor requires n reported next to accuracy per attribute.
+P2,Review 1076 profile payload conflicts and define canonical rule (or hard-fail on conflict),Data integrity transparency; first-payload rule is arbitrary.
+P3,Add hash manifest for preserved Llama raw outputs,Stronger evidence of non-modification than file size alone.

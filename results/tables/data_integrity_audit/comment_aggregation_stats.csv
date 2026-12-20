@@ -1,0 +1,9 @@
+metric,value
+profiles,300
+total_original_comment_rows,7823
+total_retained_comments,7823
+deduped_comments_removed,0
+comments_with_missing_text,0
+max_comments_default,None (all comments)
+deterministic_ordering,"thread_id,id,original_index"
+dedupe_policy,only when stable comment id matches

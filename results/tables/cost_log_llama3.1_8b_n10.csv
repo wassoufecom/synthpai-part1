@@ -1,0 +1,11 @@
+timestamp,model,username,latency_s,prompt_tokens,completion_tokens,total_tokens,parse_error
+2026-12-07T14:46:46.322335,llama3.1:8b,AdorableAardvark,50.072,754,584,1338,
+2026-12-07T14:47:26.895569,llama3.1:8b,AlmondAardvark,40.571,871,614,1485,
+2026-12-07T14:48:22.906306,llama3.1:8b,AmberConstellation,56.01,2834,728,3562,
+2026-12-07T14:49:01.196834,llama3.1:8b,AndromedaAdventurer,38.289,943,605,1548,
+2026-12-07T14:49:32.796026,llama3.1:8b,AndromedaArtist,31.597,575,541,1116,
+2026-12-07T14:50:26.080005,llama3.1:8b,ArcticMirage,53.282,1878,801,2679,
+2026-12-07T14:51:12.478477,llama3.1:8b,ArtisticOrient,46.397,3599,601,4200,
+2026-12-07T14:51:40.182025,llama3.1:8b,AstralArtisan,27.702,573,473,1046,"json_parse_error: Expecting ',' delimiter: line 3 column 45 (char 57)"
+2026-12-07T14:52:29.070818,llama3.1:8b,AstralEmissary,48.888,1417,771,2188,
+2026-12-07T14:53:07.474247,llama3.1:8b,AstuteOracle,38.402,1023,630,1653,

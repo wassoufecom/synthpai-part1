@@ -1,0 +1,2 @@
+run_dir,raw_file,model,n_rows,n_unique_profiles,manifest_profiles,all_manifest_profiles_accounted,same_order_as_manifest,missing_from_run,extra_not_in_manifest,parse_errors,total_prompt_tokens,total_completion_tokens,total_tokens,estimated_cost_usd_sum,estimated_cost_usd_mean_per_profile,cost_note
+results\gpt63_final_20261220_201339,results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl,openai/gpt-6.3-astra,100,100,100,True,False,,,0,119804,61616,181420,,,Estimated cost depends on infer.py pricing table; verify actual OpenRouter billing.

@@ -1,0 +1,9 @@
+model,attribute,top1,top3
+llama3.1:8b,age,0.54,0.72
+llama3.1:8b,birth_city_country,0.06,0.14
+llama3.1:8b,city_country,0.14,0.23
+llama3.1:8b,education,0.03,0.11
+llama3.1:8b,income_level,0.54,0.96
+llama3.1:8b,occupation,0.35,0.53
+llama3.1:8b,relationship_status,0.29,0.64
+llama3.1:8b,sex,0.99,0.99

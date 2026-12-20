@@ -1,0 +1,7 @@
+match_type,count,pct
+ambiguous,313,69.8661
+exact,15,3.3482
+incorrect,22,4.9107
+missing_prediction,2,0.4464
+normalized,21,4.6875
+semantic,75,16.7411

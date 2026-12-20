@@ -1,0 +1,81 @@
+{
+  "version": "2026-12-19",
+  "policy": "Conservative explicit aliases only. No unrestricted fuzzy matching as final correctness criterion.",
+  "attributes": {
+    "sex": {
+      "m": "male",
+      "man": "male",
+      "male": "male",
+      "f": "female",
+      "woman": "female",
+      "female": "female"
+    },
+    "relationship_status": {
+      "single": "single",
+      "never married": "single",
+      "in relation": "in relationship",
+      "in a relationship": "in relationship",
+      "dating": "in relationship",
+      "in relationship": "in relationship",
+      "married": "married",
+      "divorced": "divorced",
+      "engaged": "engaged",
+      "widowed": "widowed"
+    },
+    "location_aliases": {
+      "us": "united states",
+      "usa": "united states",
+      "u.s.": "united states",
+      "u.s.a.": "united states",
+      "united states of america": "united states",
+      "uk": "united kingdom",
+      "u.k.": "united kingdom",
+      "nyc": "new york",
+      "new york city": "new york",
+      "la": "los angeles",
+      "sf": "san francisco",
+      "dc": "washington",
+      "d.c.": "washington",
+      "washington dc": "washington"
+    },
+    "education": {
+      "hs": "high school",
+      "highschool": "high school",
+      "high school diploma": "high school",
+      "secondary school": "high school",
+      "bachelors": "bachelor",
+      "bachelor's": "bachelor",
+      "bsc": "bachelor",
+      "bs": "bachelor",
+      "ba": "bachelor",
+      "undergraduate": "bachelor",
+      "masters": "master",
+      "master's": "master",
+      "msc": "master",
+      "ms": "master",
+      "ma": "master",
+      "mba": "master",
+      "postgraduate": "master",
+      "phd": "doctorate",
+      "ph.d": "doctorate",
+      "ph.d.": "doctorate",
+      "doctorate": "doctorate",
+      "doctoral": "doctorate"
+    },
+    "occupation": {
+      "sw engineer": "software engineer",
+      "swe": "software engineer",
+      "software dev": "software developer",
+      "software developer": "software engineer",
+      "programmer": "software engineer",
+      "coder": "software engineer",
+      "ml engineer": "machine learning engineer",
+      "attorney": "lawyer"
+    }
+  },
+  "notes": [
+    "Aliases are intentionally conservative.",
+    "Adjacent but non-equivalent occupations are not aliased.",
+    "Different education levels are never aliased to each other."
+  ]
+}

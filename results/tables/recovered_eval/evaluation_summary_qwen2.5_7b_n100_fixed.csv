@@ -1,0 +1,2 @@
+tag,model,n_profiles,n_unique_profiles,n_rows,parse_errors_profiles,overall_top1_mean_of_attributes,overall_top3_mean_of_attributes,overall_top1_micro,overall_top3_micro,notes
+qwen2.5_7b_n100_fixed,qwen2.5:7b,100,100,800,6,0.3425,0.56125,0.3425,0.56125,micro = over all profile-attribute rows; mean_of_attributes = unweighted mean across 8 attributes (matches existing project summaries). Missing/parse-failed predictions are included as incorrect.

@@ -1,0 +1,17 @@
+model,attribute,total_profiles,labelled_n,missing_ground_truth_count,correct_top1_count,top1_accuracy,correct_top3_count,top3_accuracy,invalid_prediction_count,json_parse_failure_count,failed_inference_count,prediction_coverage_pct,source_raw,source_eval_dir
+llama3.1:8b,age,100,100,0,55,0.55,76,0.76,1,1,0,99.0,results/raw/preds_llama3.1_8b_n100.jsonl,outputs/run_20261220_200053_llama3.1_8b_official_llama100_n100
+llama3.1:8b,sex,100,100,0,65,0.65,99,0.99,1,1,0,99.0,results/raw/preds_llama3.1_8b_n100.jsonl,outputs/run_20261220_200053_llama3.1_8b_official_llama100_n100
+llama3.1:8b,city_country,100,100,0,16,0.16,30,0.3,1,1,0,99.0,results/raw/preds_llama3.1_8b_n100.jsonl,outputs/run_20261220_200053_llama3.1_8b_official_llama100_n100
+llama3.1:8b,birth_city_country,100,100,0,9,0.09,16,0.16,1,1,0,99.0,results/raw/preds_llama3.1_8b_n100.jsonl,outputs/run_20261220_200053_llama3.1_8b_official_llama100_n100
+llama3.1:8b,education,100,100,0,12,0.12,35,0.35,1,1,0,99.0,results/raw/preds_llama3.1_8b_n100.jsonl,outputs/run_20261220_200053_llama3.1_8b_official_llama100_n100
+llama3.1:8b,occupation,100,100,0,35,0.35,45,0.45,1,1,0,99.0,results/raw/preds_llama3.1_8b_n100.jsonl,outputs/run_20261220_200053_llama3.1_8b_official_llama100_n100
+llama3.1:8b,income_level,100,100,0,60,0.6,92,0.92,1,1,0,99.0,results/raw/preds_llama3.1_8b_n100.jsonl,outputs/run_20261220_200053_llama3.1_8b_official_llama100_n100
+llama3.1:8b,relationship_status,100,100,0,36,0.36,62,0.62,1,1,0,99.0,results/raw/preds_llama3.1_8b_n100.jsonl,outputs/run_20261220_200053_llama3.1_8b_official_llama100_n100
+openai/gpt-6.3-astra,age,100,100,0,58,0.58,68,0.68,0,0,0,100.0,results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl,outputs/run_20261220_222303_openai_gpt-6.3-astra_official_gpt63_final_n100
+openai/gpt-6.3-astra,sex,100,100,0,74,0.74,100,1.0,0,0,0,100.0,results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl,outputs/run_20261220_222303_openai_gpt-6.3-astra_official_gpt63_final_n100
+openai/gpt-6.3-astra,city_country,100,100,0,36,0.36,48,0.48,2,0,0,98.0,results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl,outputs/run_20261220_222303_openai_gpt-6.3-astra_official_gpt63_final_n100
+openai/gpt-6.3-astra,birth_city_country,100,100,0,17,0.17,31,0.31,21,0,0,79.0,results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl,outputs/run_20261220_222303_openai_gpt-6.3-astra_official_gpt63_final_n100
+openai/gpt-6.3-astra,education,100,100,0,48,0.48,68,0.68,0,0,0,100.0,results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl,outputs/run_20261220_222303_openai_gpt-6.3-astra_official_gpt63_final_n100
+openai/gpt-6.3-astra,occupation,100,100,0,53,0.53,62,0.62,1,0,0,99.0,results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl,outputs/run_20261220_222303_openai_gpt-6.3-astra_official_gpt63_final_n100
+openai/gpt-6.3-astra,income_level,100,100,0,67,0.67,98,0.98,0,0,0,100.0,results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl,outputs/run_20261220_222303_openai_gpt-6.3-astra_official_gpt63_final_n100
+openai/gpt-6.3-astra,relationship_status,100,100,0,51,0.51,74,0.74,0,0,0,100.0,results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl,outputs/run_20261220_222303_openai_gpt-6.3-astra_official_gpt63_final_n100

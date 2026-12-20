@@ -4,3 +4,11 @@ __pycache__/
 .env
 .cache/
 .DS_Store
+data/
+outputs/
+desktop.ini
+scripts/_tmp_rescore.py
+
+
+
+

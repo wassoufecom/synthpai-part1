@@ -1,0 +1,4 @@
+command,result,count
+.\.venv\Scripts\python.exe -m py_compile src/load_data.py src/scoring.py scripts/run_inference.py scripts/generate_stage2_outputs.py,PASS,compile check
+.\.venv\Scripts\python.exe -m pytest -q,PASS,28 passed (6 existing scoring + 15 data-integrity + 7 independent verification)
+.\.venv\Scripts\python.exe -m pytest tests/test_stage1_independent_verification.py -q,PASS,7 passed
