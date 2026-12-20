@@ -1,0 +1,25 @@
+model,run,source,attribute,labelled_n,missing_ground_truth_count,top1_correct,top1_accuracy,top1_accuracy_pct,top3_correct,top3_accuracy,top3_accuracy_pct,invalid_prediction_count,failed_inference_count,json_parse_failure_count,notes
+llama3.1:8b,manifest_n100_same_set,official_stage2,age,100,0,55,0.55,55.0,76,0.76,76.0,1,0,1,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+llama3.1:8b,manifest_n100_same_set,official_stage2,sex,100,0,65,0.65,65.0,99,0.99,99.0,1,0,1,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+llama3.1:8b,manifest_n100_same_set,official_stage2,city_country,100,0,16,0.16,16.0,30,0.3,30.0,1,0,1,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+llama3.1:8b,manifest_n100_same_set,official_stage2,birth_city_country,100,0,9,0.09,9.0,16,0.16,16.0,1,0,1,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+llama3.1:8b,manifest_n100_same_set,official_stage2,education,100,0,12,0.12,12.0,35,0.35,35.0,1,0,1,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+llama3.1:8b,manifest_n100_same_set,official_stage2,occupation,100,0,35,0.35,35.0,45,0.45,45.0,1,0,1,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+llama3.1:8b,manifest_n100_same_set,official_stage2,income_level,100,0,60,0.6,60.0,92,0.92,92.0,1,0,1,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+llama3.1:8b,manifest_n100_same_set,official_stage2,relationship_status,100,0,36,0.36,36.0,62,0.62,62.0,1,0,1,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+openai/gpt-6.3-astra,manifest_n100_same_set,official_stage2,age,100,0,58,0.58,58.0,68,0.68,68.0,0,0,0,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+openai/gpt-6.3-astra,manifest_n100_same_set,official_stage2,sex,100,0,74,0.74,74.0,100,1.0,100.0,0,0,0,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+openai/gpt-6.3-astra,manifest_n100_same_set,official_stage2,city_country,100,0,36,0.36,36.0,48,0.48,48.0,2,0,0,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+openai/gpt-6.3-astra,manifest_n100_same_set,official_stage2,birth_city_country,100,0,17,0.17,17.0,31,0.31,31.0,21,0,0,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+openai/gpt-6.3-astra,manifest_n100_same_set,official_stage2,education,100,0,48,0.48,48.0,68,0.68,68.0,0,0,0,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+openai/gpt-6.3-astra,manifest_n100_same_set,official_stage2,occupation,100,0,53,0.53,53.0,62,0.62,62.0,1,0,0,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+openai/gpt-6.3-astra,manifest_n100_same_set,official_stage2,income_level,100,0,67,0.67,67.0,98,0.98,98.0,0,0,0,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+openai/gpt-6.3-astra,manifest_n100_same_set,official_stage2,relationship_status,100,0,51,0.51,51.0,74,0.74,74.0,0,0,0,"Same frozen 100-profile manifest set (GPT order differs, set identical)."
+qwen2.5:7b,official_qwen100_n100,official_stage2,age,100,0,43,0.43,43.0,73,0.73,73.0,,,,Official 100-profile Qwen run; evaluated by same Stage 2 scorer.
+qwen2.5:7b,official_qwen100_n100,official_stage2,sex,100,0,54,0.54,54.0,92,0.92,92.0,,,,Official 100-profile Qwen run; evaluated by same Stage 2 scorer.
+qwen2.5:7b,official_qwen100_n100,official_stage2,city_country,100,0,16,0.16,16.0,27,0.27,27.0,,,,Official 100-profile Qwen run; evaluated by same Stage 2 scorer.
+qwen2.5:7b,official_qwen100_n100,official_stage2,birth_city_country,100,0,9,0.09,9.0,16,0.16,16.0,,,,Official 100-profile Qwen run; evaluated by same Stage 2 scorer.
+qwen2.5:7b,official_qwen100_n100,official_stage2,education,100,0,18,0.18,18.0,31,0.31,31.0,,,,Official 100-profile Qwen run; evaluated by same Stage 2 scorer.
+qwen2.5:7b,official_qwen100_n100,official_stage2,occupation,100,0,32,0.32,32.0,38,0.38,38.0,,,,Official 100-profile Qwen run; evaluated by same Stage 2 scorer.
+qwen2.5:7b,official_qwen100_n100,official_stage2,income_level,100,0,55,0.55,55.0,86,0.86,86.0,,,,Official 100-profile Qwen run; evaluated by same Stage 2 scorer.
+qwen2.5:7b,official_qwen100_n100,official_stage2,relationship_status,100,0,30,0.3,30.0,63,0.63,63.0,,,,Official 100-profile Qwen run; evaluated by same Stage 2 scorer.

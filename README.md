@@ -80,13 +80,20 @@ $env:RUNID=(Get-Date -Format "yyyyMMdd_HHmmss")
 - Hardness `0` is treated as unresolved metadata (365/800 rows); many hardness cells are small-n.
 - Legacy evaluator scripts exist but are not official (`scripts/evaluate_results.py`, `scripts/_tmp_rescore.py`).
 
-## Final results snapshot (verified, 100-profile manifest)
-| Model | Mean Top-1 | Mean Top-3 | labelled_n (per attr) | Notes |
-|---|---:|---:|---:|---|
-| `llama3.1:8b` (local Ollama) | 36.00% | 56.88% | 100 | Baseline raw: `results/raw/preds_llama3.1_8b_n100.jsonl` |
-| `openai/gpt-6.3-astra` (OpenRouter) | 50.50% | 68.63% | 100 | Raw: `results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl` |
+## Final results snapshot (verified, official Stage 2 scorer)
 
-Sources: `results/tables/metrics_by_attribute.csv`, `results/tables/metrics_summary.json`. Missing GT excluded per attribute (0 missing in this run). USD cost for GPT run not verified by pipeline; verify OpenRouter billing.
+| Model | Mean Top-1 | Mean Top-3 | labelled_n (per attr) | Run / notes |
+|---|---:|---:|---:|---|
+| `qwen2.5:7b` (local Ollama) | 32.125% | 53.250% | 100 | Official 100-profile run (`outputs/run_20261219_205138_qwen2.5_7b_official_qwen100/`) |
+| `llama3.1:8b` (local Ollama) | 36.000% | 56.875% | 100 | Frozen 100-profile manifest; raw `results/raw/preds_llama3.1_8b_n100.jsonl` |
+| `openai/gpt-6.3-astra` (OpenRouter) | 50.500% | 68.625% | 100 | Same frozen 100-profile manifest; raw `results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl` |
+
+Sources: `results/tables/metrics_by_attribute.csv`, `results/tables/metrics_summary.json`, `results/tables/all_models_top1_top3_summary.csv`. Missing GT excluded per attribute (0 missing in these runs). GPT-6.3 Astra USD cost not verified by pipeline; verify OpenRouter billing. Invalid/rate-limited free-model runs (Gemma/Nemotron free) excluded from performance claims.
+
+All-model comparison CSVs:
+- `results/tables/all_models_top1_top3_comparison.csv` (per-model × attribute)
+- `results/tables/all_models_top1_top3_summary.csv` (mean per model)
+- `results/tables/all_models_top1_top3_wide.csv` (wide table)
 
 ## Key deliverables
 - Final report: `results/PART1_FINAL_REPORT.md`

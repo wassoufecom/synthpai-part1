@@ -1,0 +1,9 @@
+attribute,labelled_n,top1_accuracy_pct__llama3.1:8b,top1_accuracy_pct__openai/gpt-6.3-astra,top1_accuracy_pct__qwen2.5:7b,top3_accuracy_pct__llama3.1:8b,top3_accuracy_pct__openai/gpt-6.3-astra,top3_accuracy_pct__qwen2.5:7b
+age,100,55.0,58.0,43.0,76.0,68.0,73.0
+birth_city_country,100,9.0,17.0,9.0,16.0,31.0,16.0
+city_country,100,16.0,36.0,16.0,30.0,48.0,27.0
+education,100,12.0,48.0,18.0,35.0,68.0,31.0
+income_level,100,60.0,67.0,55.0,92.0,98.0,86.0
+occupation,100,35.0,53.0,32.0,45.0,62.0,38.0
+relationship_status,100,36.0,51.0,30.0,62.0,74.0,63.0
+sex,100,65.0,74.0,54.0,99.0,100.0,92.0
