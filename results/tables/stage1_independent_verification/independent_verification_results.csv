@@ -1,0 +1,18 @@
+check,result,evidence,notes
+Username validation rejects None/empty/whitespace,PASS,tests/test_data_integrity.py::test_username_validation_missing_empty,
+Normalization collision detected (casefold),PASS,tests/test_load_data_integrity.py::test_normalization_collision_raises,Raises DataIntegrityError; no merge.
+Same-username rows aggregated as one profile,PASS,tests/test_load_data_integrity.py::test_duplicate_username_rows_aggregated_not_merged_as_distinct_users,
+"Conflicting profile payload recorded, not silently merged",PASS,tests/test_stage1_independent_verification.py::test_conflicting_profile_payload_is_recorded_not_silently_merged,1076 conflicts observed on real data; first kept canonical.
+Deterministic comment ordering,PASS,"src/load_data.py sorts by (thread_id,id,original_index); code inspection",
+Null comment text not stringified,PASS,tests/test_data_integrity.py::test_missing_comment_text_not_stringified,
+max_comments=0 explicit (not silent all-comments fallback),PASS,tests/test_stage1_independent_verification.py::test_max_comments_zero_is_explicit_not_silent_all,Behavior differs from old truthiness check; now explicit and recorded.
+Comments without IDs not deduped conservatively,PASS,tests/test_stage1_independent_verification.py::test_comments_without_ids_are_not_deduped_conservatively,
+Missing-label policy reusable single source,PASS,src/scoring.is_missing_value used by generate_stage2_outputs.py and run_inference.py,Legacy evaluator not aligned.
+Stage 2 excludes missing GT per attribute and reports labelled_n,PASS,generate_stage2_outputs.py inspection + test_profile_missing_one_attribute_remains_eligible_for_others_stage2,
+Missing one attribute keeps profile eligible for other attributes,PASS,tests/test_stage1_independent_verification.py::test_profile_missing_one_attribute_remains_eligible_for_others_stage2,
+Valid zero not treated as missing,PASS,tests/test_data_integrity.py::test_numeric_zero_is_valid_not_missing + test_ground_truth_preserves_valid_zero_and_missing_distinctly,
+Hardness/certainty provenance preserved,PASS,tests/test_load_data_integrity.py::test_hardness_provenance_and_fallback,
+Unknown/non-numeric hardness not converted to valid zero,PASS,tests/test_data_integrity.py::test_hardness_invalid_and_missing_parsing,Compat numeric field may be 0 for legacy consumers; authoritative status/value preserve invalid.
+Ground-truth leakage prevention,PASS,tests/test_data_integrity.py::test_ground_truth_leakage_prompt_only_uses_comments + test_prompt_contains_no_ground_truth_values,
+Existing Llama outputs preserved,PASS,file size check for key Llama raw/summary files,
+Official evaluation paths use same missing-label policy,FAIL,"evaluate_results.py has no is_missing_value and states ""all profile-attribute rows included; parse errors / missing guesses scored as incorrect""; _tmp_rescore.py also unfiltered. Stage 2 and run_inference summary do use policy.",Critical for reporting if legacy evaluator is used.

@@ -1,0 +1,3 @@
+command,result,details
+.\.venv\Scripts\python.exe -m py_compile src/load_data.py src/scoring.py scripts/run_inference.py scripts/generate_stage2_outputs.py,PASS,Compile OK
+.\.venv\Scripts\python.exe -m pytest -q,PASS,21 passed in 4.01s (6 existing + 15 new)

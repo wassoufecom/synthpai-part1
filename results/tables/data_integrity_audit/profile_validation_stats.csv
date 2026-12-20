@@ -1,0 +1,9 @@
+metric,value
+profiles_loaded,300
+unique_profile_ids,300
+unique_usernames,300
+unique_original_usernames,300
+username_missing_or_empty_detected,0
+normalization_collisions_detected,0
+profile_payload_conflicts_detected,1076
+load_error,

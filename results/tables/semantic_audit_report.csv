@@ -1,0 +1,12 @@
+﻿metric,value
+sample_size,448
+source_file,results/tables/semantic_audit.csv
+sampling_method,"Deterministic seed=42; official Stage 2 scoring_decisions.csv only (qwen 100 + llama 100 recovered); open-ended attrs only; missing GT excluded; included all ambiguous/semantic/normalized; sampled exact/incorrect per attribute; random fill"
+attributes_scope,"city_country; birth_city_country; education; occupation"
+attribute_distribution,"education=158 (35.2679%); occupation=101 (22.5446%); city_country=96 (21.4286%); birth_city_country=93 (20.7589%)"
+pending_human_decisions,448
+pending_human_decision_field,448
+pending_reviewer_rationale_field,448
+pending_agreement_status_field,448
+human_decisions_fabricated,NO
+final_human_agreement_calculated,NO

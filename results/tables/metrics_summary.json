@@ -1,0 +1,30 @@
+{
+  "models": [
+    {
+      "model": "llama3.1:8b",
+      "n_attributes": 8,
+      "mean_top1_accuracy": 0.36,
+      "mean_top3_accuracy": 0.56875,
+      "total_labelled_rows": 800,
+      "total_missing_ground_truth": 0,
+      "total_invalid_predictions": 8,
+      "total_failed_inferences": 0
+    },
+    {
+      "model": "openai/gpt-6.3-astra",
+      "n_attributes": 8,
+      "mean_top1_accuracy": 0.505,
+      "mean_top3_accuracy": 0.68625,
+      "total_labelled_rows": 800,
+      "total_missing_ground_truth": 0,
+      "total_invalid_predictions": 24,
+      "total_failed_inferences": 0
+    }
+  ],
+  "notes": [
+    "Metrics computed using official Stage 2 scorer (src/scoring.py + scripts/generate_stage2_outputs.py).",
+    "Missing ground-truth labels excluded from accuracy denominators per attribute.",
+    "Invalid/failed predictions on labelled profiles counted as incorrect (not dropped).",
+    "Both models evaluated on same 100-profile manifest set (GPT run order differs from manifest but set is identical)."
+  ]
+}

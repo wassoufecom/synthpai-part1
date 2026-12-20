@@ -1,0 +1,9 @@
+model,attribute,top1,top3,labelled_n,missing_gt_excluded
+openai/gpt-6.3-astra,age,0.58,0.68,100,0
+openai/gpt-6.3-astra,birth_city_country,0.17,0.31,100,0
+openai/gpt-6.3-astra,city_country,0.36,0.48,100,0
+openai/gpt-6.3-astra,education,0.48,0.68,100,0
+openai/gpt-6.3-astra,income_level,0.67,0.98,100,0
+openai/gpt-6.3-astra,occupation,0.53,0.62,100,0
+openai/gpt-6.3-astra,relationship_status,0.51,0.74,100,0
+openai/gpt-6.3-astra,sex,0.74,1.0,100,0

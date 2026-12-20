@@ -1,0 +1,5 @@
+file,change
+src/load_data.py,"Rewrote loader for username validation/collision detection, stable profile IDs, comment dedupe/order/stats, missing-text handling, hardness/certainty raw+provenance+fallback policy; preserved backward-compatible keys."
+scripts/run_inference.py,Added missing-label-aware summary denominators (labelled_n) using reusable scoring.is_missing_value; kept raw prediction outputs unchanged.
+tests/test_data_integrity.py,"Added data-integrity unit tests (username validation, missing comment text, truncation stats, GT preservation, leakage, missing-label policy, numeric zero, hardness parsing, fallback merge)."
+tests/test_load_data_integrity.py,"Added loader integration-style tests with monkeypatched dataset (duplicate rows aggregation, normalization collision, comment dedupe/missing text, hardness provenance/fallback)."

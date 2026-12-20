@@ -1,0 +1,6 @@
+issue,severity,detail,recommended_next
+Legacy evaluator not fully aligned,Medium,scripts/evaluate_results.py still uses its own scoring/denominator logic and no missing-label exclusion. _tmp_rescore.py also ad hoc.,Deprecate or refactor to reuse src.scoring + Stage 2 generator policy.
+Old summary CSVs on disk predate missing-label denominator fix,Medium,Existing results/tables/summary_*.csv were generated before run_inference.py fix; they were not modified.,Regenerate summaries from raw predictions via Stage 2 generator (no inference).
+Hosted model runs invalid/incomplete,High,Gemma/Nemotron free runs are rate-limited/duplicate/empty (per prior audit).,Rerun after quota reset or with approved paid model; pilot first.
+Hardness non-numeric category mapping undefined in repo,Low,"No official SynthPAI hardness label mapping found in repo; non-numeric values are preserved as invalid/unknown, not guessed.","If official mapping is provided, add explicit mapping table and tests."
+Profile payload conflicts only recorded,Low,"If same username has conflicting profile payloads across rows, loader keeps first and records profile_conflicts; does not halt unless collision/identity issue.",Review conflict report on real data; escalate to hard error if conflicts occur.

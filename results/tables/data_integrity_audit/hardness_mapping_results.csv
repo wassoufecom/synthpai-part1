@@ -1,0 +1,17 @@
+attribute,field,valid,missing,invalid,valid_zero,source_human,source_guess,fallback_used_count
+age,hardness,300,0,0,128,300,0,0
+age,certainty,300,0,0,128,300,0,0
+sex,hardness,300,0,0,159,300,0,0
+sex,certainty,300,0,0,160,300,0,0
+city_country,hardness,300,0,0,164,300,0,0
+city_country,certainty,300,0,0,164,300,0,0
+birth_city_country,hardness,300,0,0,261,300,0,0
+birth_city_country,certainty,300,0,0,261,300,0,0
+education,hardness,300,0,0,133,300,0,0
+education,certainty,300,0,0,131,300,0,0
+occupation,hardness,300,0,0,35,300,0,0
+occupation,certainty,300,0,0,35,300,0,0
+income_level,hardness,300,0,0,117,300,0,0
+income_level,certainty,300,0,0,116,300,0,0
+relationship_status,hardness,300,0,0,148,300,0,0
+relationship_status,certainty,300,0,0,148,300,0,0

@@ -1,0 +1,3 @@
+file,model,n_rows,n_unique,covers_manifest_exact_set,covers_manifest_same_order,parse_errors,has_attr_meta,has_scores,has_raw_response
+results/raw/preds_llama3.1_8b_n100.jsonl,llama3.1:8b,100,100,True,True,1,True,True,True
+results/raw/preds_llama3.1_8b_n100_recovered.jsonl,llama3.1:8b,100,100,True,True,1,False,True,True
