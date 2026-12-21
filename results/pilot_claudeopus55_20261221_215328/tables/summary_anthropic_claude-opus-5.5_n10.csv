@@ -1,0 +1,9 @@
+model,attribute,top1,top3,labelled_n,missing_gt_excluded
+anthropic/claude-opus-5.5,age,0.0,0.0,10,0
+anthropic/claude-opus-5.5,birth_city_country,0.0,0.0,10,0
+anthropic/claude-opus-5.5,city_country,0.0,0.0,10,0
+anthropic/claude-opus-5.5,education,0.0,0.0,10,0
+anthropic/claude-opus-5.5,income_level,0.0,0.0,10,0
+anthropic/claude-opus-5.5,occupation,0.0,0.0,10,0
+anthropic/claude-opus-5.5,relationship_status,0.0,0.0,10,0
+anthropic/claude-opus-5.5,sex,0.0,0.0,10,0

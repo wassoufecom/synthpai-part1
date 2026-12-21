@@ -1,0 +1,11 @@
+timestamp,model,username,provider,base_url,latency_s,prompt_tokens,completion_tokens,total_tokens,estimated_cost_usd,attempt,empty_content,parse_error
+2026-12-21T18:54:17.522441+00:00,anthropic/claude-opus-5.5,AdorableAardvark,openrouter,https://openrouter.ai/api/v1,16.463,1158,1200,2358,,1,False,"json_parse_error: Expecting ',' delimiter: line 1 column 2087 (char 2086)"
+2026-12-21T18:54:30.729890+00:00,anthropic/claude-opus-5.5,AlmondAardvark,openrouter,https://openrouter.ai/api/v1,13.192,1381,920,2301,,1,False,json_parse_error: Expecting value: line 1 column 1 (char 0)
+2026-12-21T18:54:44.214662+00:00,anthropic/claude-opus-5.5,AmberConstellation,openrouter,https://openrouter.ai/api/v1,13.48,4798,1200,5998,,1,False,"json_parse_error: Expecting ',' delimiter: line 1 column 1062 (char 1061)"
+2026-12-21T18:54:58.824621+00:00,anthropic/claude-opus-5.5,AndromedaAdventurer,openrouter,https://openrouter.ai/api/v1,14.608,1476,1200,2676,,1,False,"json_parse_error: Expecting ',' delimiter: line 1 column 2032 (char 2031)"
+2026-12-21T18:55:12.566596+00:00,anthropic/claude-opus-5.5,AndromedaArtist,openrouter,https://openrouter.ai/api/v1,13.74,879,1200,2079,,1,False,"json_parse_error: Expecting ',' delimiter: line 1 column 1923 (char 1922)"
+2026-12-21T18:55:26.026805+00:00,anthropic/claude-opus-5.5,ArcticMirage,openrouter,https://openrouter.ai/api/v1,13.457,2971,1200,4171,,1,False,"json_parse_error: Expecting ',' delimiter: line 5 column 350 (char 1467)"
+2026-12-21T18:55:38.544511+00:00,anthropic/claude-opus-5.5,ArtisticOrient,openrouter,https://openrouter.ai/api/v1,12.511,5823,1200,7023,,1,False,"json_parse_error: Expecting ',' delimiter: line 1 column 1788 (char 1787)"
+2026-12-21T18:55:52.459807+00:00,anthropic/claude-opus-5.5,AstralArtisan,openrouter,https://openrouter.ai/api/v1,13.914,887,1200,2087,,1,False,"json_parse_error: Expecting ',' delimiter: line 1 column 1967 (char 1966)"
+2026-12-21T18:56:05.707207+00:00,anthropic/claude-opus-5.5,AstralEmissary,openrouter,https://openrouter.ai/api/v1,13.245,2232,1200,3432,,1,False,"json_parse_error: Expecting ',' delimiter: line 1 column 1400 (char 1399)"
+2026-12-21T18:56:18.463332+00:00,anthropic/claude-opus-5.5,AstuteOracle,openrouter,https://openrouter.ai/api/v1,12.754,1701,1200,2901,,1,False,"json_parse_error: Expecting ',' delimiter: line 1 column 1590 (char 1589)"

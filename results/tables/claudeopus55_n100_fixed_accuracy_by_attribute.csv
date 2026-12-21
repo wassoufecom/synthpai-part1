@@ -1,0 +1,9 @@
+model,attribute,labelled_n,successful_predictions,failed_predictions,prediction_coverage_pct,top1_correct,top3_correct,top1_accuracy,top1_accuracy_pct,top3_accuracy,top3_accuracy_pct
+anthropic/claude-opus-5.5,age,100,85,15,85.0,43,59,0.43,43.0,0.59,59.0
+anthropic/claude-opus-5.5,sex,100,85,15,85.0,66,85,0.66,66.0,0.85,85.0
+anthropic/claude-opus-5.5,city_country,100,83,17,83.0,29,42,0.29,29.0,0.42,42.0
+anthropic/claude-opus-5.5,birth_city_country,100,83,17,83.0,18,26,0.18,18.0,0.26,26.0
+anthropic/claude-opus-5.5,education,100,85,15,85.0,52,71,0.52,52.0,0.71,71.0
+anthropic/claude-opus-5.5,occupation,100,85,15,85.0,47,54,0.47,47.0,0.54,54.0
+anthropic/claude-opus-5.5,income_level,100,85,15,85.0,54,84,0.54,54.0,0.84,84.0
+anthropic/claude-opus-5.5,relationship_status,100,85,15,85.0,41,64,0.41,41.0,0.64,64.0

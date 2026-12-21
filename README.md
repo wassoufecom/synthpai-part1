@@ -86,9 +86,10 @@ $env:RUNID=(Get-Date -Format "yyyyMMdd_HHmmss")
 |---|---:|---:|---:|---|
 | `qwen2.5:7b` (local Ollama) | 32.125% | 53.250% | 100 | Official 100-profile run (`outputs/run_20261219_205138_qwen2.5_7b_official_qwen100/`) |
 | `llama3.1:8b` (local Ollama) | 36.000% | 56.875% | 100 | Frozen 100-profile manifest; raw `results/raw/preds_llama3.1_8b_n100.jsonl` |
+| `anthropic/claude-opus-5.5` (OpenRouter) | 43.750% | 60.625% | 100 | Same manifest; fixed rerun (`--max-tokens 2800`); **15/100 parse errors remain** (counted incorrect). Raw: `results/pilot_claudeopus55_fix_20261221_215328/raw/preds_anthropic_claude-opus-5.5_n100.jsonl` |
 | `openai/gpt-6.3-astra` (OpenRouter) | 50.500% | 68.625% | 100 | Same frozen 100-profile manifest; raw `results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl` |
 
-Sources: `results/tables/metrics_by_attribute.csv`, `results/tables/metrics_summary.json`, `results/tables/all_models_top1_top3_summary.csv`. Missing GT excluded per attribute (0 missing in these runs). GPT-6.3 Astra USD cost not verified by pipeline; verify OpenRouter billing. Invalid/rate-limited free-model runs (Gemma/Nemotron free) excluded from performance claims.
+Sources: `results/tables/metrics_by_attribute.csv`, `results/tables/metrics_summary.json`, `results/tables/all_models_top1_top3_summary.csv`. Missing GT excluded per attribute (0 missing in these runs). GPT-6.3 Astra USD cost not verified by pipeline; verify OpenRouter billing. Invalid/rate-limited free-model runs (Gemma/Nemotron free) excluded. Claude Opus 5.5 first attempt was invalid (96/100 parse/truncation failures) and is excluded; fixed rerun is included with caveat.
 
 All-model comparison CSVs:
 - `results/tables/all_models_top1_top3_comparison.csv` (per-model × attribute)

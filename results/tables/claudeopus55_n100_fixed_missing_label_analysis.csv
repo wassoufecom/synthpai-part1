@@ -1,0 +1,9 @@
+attribute,total_profiles,labelled_profiles_n,missing_labels,successful_predictions,failed_predictions,prediction_coverage_pct
+age,100,100,0,85,15,85.0
+sex,100,100,0,85,15,85.0
+city_country,100,100,0,83,17,83.0
+birth_city_country,100,100,0,83,17,83.0
+education,100,100,0,85,15,85.0
+occupation,100,100,0,85,15,85.0
+income_level,100,100,0,85,15,85.0
+relationship_status,100,100,0,85,15,85.0

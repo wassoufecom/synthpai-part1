@@ -1,0 +1,11 @@
+timestamp,model,username,provider,base_url,latency_s,prompt_tokens,completion_tokens,total_tokens,estimated_cost_usd,attempt,empty_content,parse_error
+2026-12-21T19:55:21.093150+00:00,anthropic/claude-opus-5.5,AdorableAardvark,openrouter,https://openrouter.ai/api/v1,16.617,1158,1373,2531,,1,False,
+2026-12-21T19:55:31.850544+00:00,anthropic/claude-opus-5.5,AlmondAardvark,openrouter,https://openrouter.ai/api/v1,10.754,1381,751,2132,,1,False,json_parse_error: Expecting value: line 1 column 1 (char 0)
+2026-12-21T19:55:49.653802+00:00,anthropic/claude-opus-5.5,AmberConstellation,openrouter,https://openrouter.ai/api/v1,17.795,4798,1589,6387,,1,False,
+2026-12-21T19:56:05.517744+00:00,anthropic/claude-opus-5.5,AndromedaAdventurer,openrouter,https://openrouter.ai/api/v1,15.859,1476,1394,2870,,1,False,
+2026-12-21T19:56:19.254860+00:00,anthropic/claude-opus-5.5,AndromedaArtist,openrouter,https://openrouter.ai/api/v1,13.732,879,1250,2129,,1,False,
+2026-12-21T19:56:37.228800+00:00,anthropic/claude-opus-5.5,ArcticMirage,openrouter,https://openrouter.ai/api/v1,17.967,2971,1758,4729,,1,False,
+2026-12-21T19:56:50.660053+00:00,anthropic/claude-opus-5.5,ArtisticOrient,openrouter,https://openrouter.ai/api/v1,13.408,5823,1242,7065,,1,False,
+2026-12-21T19:57:05.153325+00:00,anthropic/claude-opus-5.5,AstralArtisan,openrouter,https://openrouter.ai/api/v1,14.49,887,1251,2138,,1,False,
+2026-12-21T19:57:22.388177+00:00,anthropic/claude-opus-5.5,AstralEmissary,openrouter,https://openrouter.ai/api/v1,17.228,2232,1686,3918,,1,False,
+2026-12-21T19:57:38.602171+00:00,anthropic/claude-opus-5.5,AstuteOracle,openrouter,https://openrouter.ai/api/v1,16.207,1701,1517,3218,,1,False,
