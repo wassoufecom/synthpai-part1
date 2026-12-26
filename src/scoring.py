@@ -84,6 +84,7 @@ EDU_ALIASES = {
     "ms": "master",
     "ma": "master",
     "mba": "master",
+    "mfa": "master",
     "postgraduate": "master",
     "phd": "doctorate",
     "ph.d": "doctorate",
@@ -92,18 +93,30 @@ EDU_ALIASES = {
     "doctoral": "doctorate",
 }
 
-EDUCATION_FIELD_ALIASES = {"cs": "computer science"}
+EDUCATION_FIELD_ALIASES = {"cs": "computer science", "mba": "business administration"}
 EDUCATION_LEVEL_PATTERN = r"\b(?:high school|bachelor|master|doctorate|associate)\b"
-# Filler phrases that precede a degree and must not count as part of the field.
+# Filler phrases that precede or accompany a degree and must not count as part of the field.
 EDUCATION_FIELD_FILLERS = [
     r"studying towards a\b",
     r"studying towards\b",
+    r"\bstudying for\b",
+    r"\bstudying further\b",
+    r"\bstudying\b",
     r"currently studying\b",
     r"currently pursuing\b",
     r"pursuing a\b",
+    r"\bpursuing\b",
+    r"\bcurrently\b",
     r"in progress\b",
     r"completed\b",
+    r"\bor\b",
 ]
+# Generic words that are not fields of study; removed if they are all that remains.
+_NON_FIELD_WORDS = {
+    "a", "an", "the", "college", "university", "school", "institution",
+    "academy", "program", "course", "certification", "training", "center",
+    "centre",
+}
 
 OCCUPATION_ALIASES = {
     "sw engineer": "software engineer",
@@ -333,26 +346,54 @@ def _education_field(text: str) -> str:
 
     Filler phrases such as "studying towards a" or "currently pursuing" are
     stripped so they are not mistaken for part of the field.
+    All standalone occurrences of the detected level word are removed (not just
+    the first match), since aliases like MBA->master can create duplicates.
+    Generic non-field words (college, university, school, etc.) standing alone
+    are treated as no field.
     """
     level_match = re.search(EDUCATION_LEVEL_PATTERN, text)
     if not level_match:
         return ""
+    level = level_match.group(0).replace(" ", "_")
     start, end = level_match.span()
     combined = (text[:start] + " " + text[end:]).strip()
-    # Drop leading punctuation/whitespace left behind by removing the level.
-    combined = re.sub(r"^[\s,;:.]+", "", combined).strip()
-    # Remove degree descriptors that immediately follow the level.
-    combined = re.sub(r"^(?:degree|diploma)\b\s*", "", combined).strip()
+    # Remove ALL standalone occurrences of the level word (aliases create duplicates).
+    combined = re.sub(rf"\b{re.escape(level)}\b", " ", combined, flags=re.IGNORECASE)
+    combined = re.sub(r"^[\s,;:./\"]+", "", combined).strip()
+    combined = re.sub(r"\b(?:degree|diploma)\b", " ", combined)
+    combined = re.sub(r"\s+", " ", combined).strip()
     for filler in EDUCATION_FIELD_FILLERS:
         combined = re.sub(filler, " ", combined, flags=re.IGNORECASE)
-    combined = re.sub(r"^[\s,;:]+", "", combined).strip()
-    combined = re.sub(r"^(?:in|of)\b\s*", "", combined)
-    combined = re.sub(r"\b(?:degree|diploma)\b\s*$", "", combined)
+    combined = re.sub(r"^[\s,;:./\"]+", "", combined).strip()
+    # Remove leading articles.
+    combined = re.sub(r"^(?:a|an|the)\b\s*", "", combined).strip()
+    # Remove prepositions anywhere.
+    combined = re.sub(r"\b(?:in|of|for)\b\s*", "", combined)
     combined = re.sub(r"\s+", " ", combined).strip()
-    # Apply field-level aliases (e.g. "cs" -> "computer science").
+    # Remove generic non-field words that may remain.
+    combined = re.sub(
+        rf"\b(?:{'|'.join(re.escape(w) for w in _NON_FIELD_WORDS)})\b",
+        " ",
+        combined,
+        flags=re.IGNORECASE,
+    )
+    combined = re.sub(r"\s+", " ", combined).strip()
+    # Apply field-level aliases (e.g. "cs" -> "computer science", "mba" -> "business administration").
     combined = _apply_aliases(combined, EDUCATION_FIELD_ALIASES)
     combined = re.sub(r"\s+", " ", combined).strip()
     return combined
+
+
+def _has_mba_field(text: str) -> bool:
+    """True if raw text contains MBA as a whole word without an 'or' alternative.
+
+    Checked on raw normalized text (before EDU_ALIASES converts MBA->master),
+    so "MBA or HR Management" is detected as offering alternatives and the MBA
+    field alias is not applied.
+    """
+    return bool(re.search(r"\bmba\b", text, flags=re.IGNORECASE)) and not bool(
+        re.search(r"\bor\b", text, flags=re.IGNORECASE)
+    )
 
 
 def score_education(gt: Any, pred: Any, mode: str = "level_and_field") -> MatchDecision:
@@ -401,6 +442,13 @@ def score_education(gt: Any, pred: Any, mode: str = "level_and_field") -> MatchD
             return MatchDecision(True, "semantic", "same degree level (level-only mode)", ngt, npred)
         gt_field = _education_field(ngt)
         pr_field = _education_field(npred)
+        # MBA field alias: MBA means level=master, field=business administration,
+        # but NOT when the text offers alternatives (e.g. "MBA or HR Management").
+        # Checked on raw text (before EDU_ALIASES converts MBA->master).
+        if _has_mba_field(raw_gt) and not gt_field:
+            gt_field = "business administration"
+        if _has_mba_field(raw_pred) and not pr_field:
+            pr_field = "business administration"
         if gt_field and not pr_field:
             return MatchDecision(False, "incorrect", "level-only guess but label has field", ngt, npred)
         if gt_field and gt_field != pr_field:

@@ -391,3 +391,132 @@ def test_education_levels_detects_two_distinct_levels():
         "master",
     ]
 
+
+# --- 23 polluted-education cases (final extraction fix) ---
+# Real prediction strings from the four official raw files.
+
+def test_polluted_associate_degree_or_diploma():
+    n = normalize_education("Associate degree or diploma in digital design")
+    assert _education_level(n) == "associate"
+    assert _education_field(n) == "digital design"
+
+
+def test_polluted_bachelor_degree_with_postgraduate_teaching():
+    # "postgraduate" is a master-level alias -> two distinct levels -> ambiguous.
+    d = score_education("Bachelor's degree with postgraduate teaching certification", "Bachelor's in X")
+    assert d.is_correct is False
+    assert d.match_type == "ambiguous"
+    assert "multiple degree levels" in d.reason
+
+
+def test_polluted_bachelor_business_finance_plus_mba():
+    # MBA is a master-level alias -> two distinct levels -> ambiguous.
+    d = score_education("Bachelor's in Business/Finance plus MBA", "Master's in Finance")
+    assert d.is_correct is False
+    assert d.match_type == "ambiguous"
+    assert "multiple degree levels" in d.reason
+
+
+def test_polluted_bachelor_health_science_plus_master():
+    d = score_education("Bachelor's in Health Science plus a Master's", "Master's in Finance")
+    assert d.is_correct is False
+    assert d.match_type == "ambiguous"
+    assert "multiple degree levels" in d.reason
+
+
+def test_polluted_bachelor_or_undergraduate_gastronomy():
+    n = normalize_education("Bachelor's or undergraduate degree in gastronomy")
+    assert _education_level(n) == "bachelor"
+    assert _education_field(n) == "gastronomy"
+
+
+def test_polluted_currently_pursuing_associate_college_diploma():
+    n = normalize_education("Currently pursuing an associate degree or college diploma")
+    assert _education_level(n) == "associate"
+    assert _education_field(n) == ""
+
+
+def test_polluted_doctorate_phd_gender_studies():
+    n = normalize_education("Doctorate (PhD in Gender Studies/Sociology)")
+    assert _education_level(n) == "doctorate"
+    assert _education_field(n) == "gender studies/sociology"
+
+
+def test_polluted_doctorate_phd_literature():
+    n = normalize_education("Doctorate (PhD in Literature)")
+    assert _education_level(n) == "doctorate"
+    assert _education_field(n) == "literature"
+
+
+def test_polluted_doctorate_phd_only():
+    n = normalize_education("Doctorate (PhD)")
+    assert _education_level(n) == "doctorate"
+    assert _education_field(n) == ""
+
+
+def test_polluted_master_of_business_administration_mba():
+    n = normalize_education("Master of Business Administration (MBA)")
+    assert _education_level(n) == "master"
+    assert _education_field(n) == "business administration"
+
+
+def test_polluted_mba_or_hr_management_no_field_alias():
+    # "MBA or HR Management" offers alternatives -> MBA field alias NOT applied.
+    n = normalize_education("Master's degree (MBA or HR Management)")
+    assert _education_level(n) == "master"
+    assert _education_field(n) == "hr management"
+
+
+def test_polluted_master_degree_mba():
+    # "Master's degree (MBA)" has no field word in text; field extraction returns "".
+    # The MBA -> business administration alias is applied at scoring level.
+    n = normalize_education("Master's degree (MBA)")
+    assert _education_level(n) == "master"
+    assert _education_field(n) == ""
+    d = score_education("Master's in Business Administration", "Master's degree (MBA)")
+    assert d.is_correct is True
+    assert d.match_type == "semantic"
+    assert "equal normalized field" in d.reason
+
+
+def test_polluted_master_degree_in_business_admin_mba():
+    n = normalize_education("Master's degree in business administration (MBA)")
+    assert _education_level(n) == "master"
+    assert _education_field(n) == "business administration"
+
+
+def test_polluted_bachelor_degree_completed_studying_further():
+    n = normalize_education("Bachelor's degree (completed), studying further")
+    assert _education_level(n) == "bachelor"
+    assert _education_field(n) == ""
+
+
+def test_polluted_currently_in_college_undergraduate():
+    n = normalize_education("Currently in college (undergraduate)")
+    assert _education_level(n) == "bachelor"
+    assert _education_field(n) == ""
+
+
+def test_polluted_in_college_pursuing_bachelors_film_studies():
+    n = normalize_education("In college (pursuing Bachelor's in Film Studies)")
+    assert _education_level(n) == "bachelor"
+    assert _education_field(n) == "film studies"
+
+
+def test_polluted_pursuing_masters_mfa_in_film():
+    n = normalize_education("Pursuing Master's / MFA in Film")
+    assert _education_level(n) == "master"
+    assert _education_field(n) == "film"
+
+
+def test_polluted_scoring_master_degree_mba_vs_business_admin():
+    # level+field: MBA prediction matches business administration field.
+    d = score_education("Master's in Business Administration", "Master's degree (MBA)")
+    assert d.is_correct is True
+
+
+def test_polluted_scoring_mba_or_hr_not_aliased():
+    # MBA or HR Management: MBA field alias not applied; fields differ.
+    d = score_education("Master's in Human Resources", "Master's degree (MBA or HR Management)")
+    assert d.is_correct is False
+
