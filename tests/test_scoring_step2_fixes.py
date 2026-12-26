@@ -1,0 +1,313 @@
+import pytest
+
+from src import scoring
+from src.scoring import (
+    norm_basic,
+    norm_text,
+    normalize_education,
+    normalize_location,
+    normalize_occupation,
+    score_education,
+    score_location,
+    score_occupation,
+    score_record,
+)
+
+
+# --- (a) Bachelor/Master apostrophe normalization ---
+
+def test_bachelors_apostrophe_no_stray_s_token():
+    # normalized form should not contain a stray 's' token from possessive
+    n = normalize_education("Bachelor's degree in Computer Science")
+    toks = n.split()
+    assert "s" not in toks
+    assert "bachelor" in toks
+
+
+def test_masters_apostrophe_no_stray_s_token():
+    n = normalize_education("Master's in Data Science")
+    toks = n.split()
+    assert "s" not in toks
+    assert "master" in toks
+
+
+# --- (b) Education level-only vs level+field ---
+
+def test_education_level_only_guess_wrong_when_label_has_field_level_and_field():
+    # level+field evaluation: guess has level only, label has specific field -> wrong
+    d = score_education("Bachelor's in Computer Science", "Bachelor")
+    assert d.is_correct is False
+
+
+def test_education_level_only_reporting_passes_when_levels_match():
+    # level-only evaluation should accept same level
+    d = score_education("Bachelor's in Computer Science", "Bachelor", mode="level_only")
+    assert d.is_correct is True
+
+
+def test_education_level_and_field_accepts_same_level_and_field():
+    d = score_education("Bachelor's in Computer Science", "BSc Computer Science")
+    assert d.is_correct is True
+
+
+def test_education_level_and_field_rejects_different_field_same_level():
+    d = score_education("Bachelor's in Computer Science", "Bachelor in Economics")
+    assert d.is_correct is False
+
+
+# --- (c) Location city+country matched separately ---
+
+def test_location_mexico_country_only_does_not_match_mexico_city():
+    d = score_location("Mexico City, Mexico", "Mexico")
+    assert d.is_correct is False
+
+
+def test_location_cancun_mexico_does_not_match_mexico_city_mexico():
+    d = score_location("Mexico City, Mexico", "Cancun, Mexico")
+    assert d.is_correct is False
+
+
+def test_location_mexico_city_mexico_matches():
+    d = score_location("Mexico City, Mexico", "Mexico City, Mexico")
+    assert d.is_correct is True
+
+
+def test_location_london_uk_matches_london_united_kingdom():
+    d = score_location("London, United Kingdom", "London, UK")
+    assert d.is_correct is True
+
+
+# --- (d) Accent folding ---
+
+def test_location_accent_folding_sao_paulo():
+    d = score_location("São Paulo, Brazil", "Sao Paulo, Brazil")
+    assert d.is_correct is True
+
+
+def test_location_accent_folding_medellin():
+    d = score_location("Medellín, Colombia", "Medellin, Colombia")
+    assert d.is_correct is True
+
+
+# --- (e) Employment modifiers ---
+
+def test_occupation_ignores_part_time_modifier():
+    n = normalize_occupation("part-time teacher")
+    assert n == "teacher"
+
+
+def test_occupation_ignores_full_time_modifier():
+    n = normalize_occupation("full-time software engineer")
+    assert n == "software engineer"
+
+
+def test_occupation_part_time_teacher_matches_teacher():
+    d = score_occupation("teacher", "part-time teacher")
+    assert d.is_correct is True
+
+
+# --- (f) Aliases / La Paz ---
+
+def test_location_scotland_maps_to_united_kingdom_country_part():
+    # Scotland should be treated as UK/United Kingdom at country-part level only
+    d = score_location("Glasgow, United Kingdom", "Glasgow, Scotland")
+    assert d.is_correct is True
+
+
+def test_location_hr_alias_human_resources_in_occupation_context():
+    # HR alias should map to Human Resources
+    d = score_occupation("Human Resources Specialist", "HR Specialist")
+    assert d.is_correct is True
+
+
+def test_location_la_paz_not_rewritten_to_los_angeles():
+    # "La Paz" must not be mangled by "la" -> "los angeles"
+    assert normalize_location("La Paz, Bolivia") == "la paz, bolivia"
+    d = score_location("La Paz, Bolivia", "La Paz, Bolivia")
+    assert d.is_correct is True
+
+
+def test_location_la_paz_bolivia_not_los_angeles():
+    d = score_location("La Paz, Bolivia", "Los Angeles, Bolivia")
+    assert d.is_correct is False
+
+
+# --- valid matches still pass (regression guards) ---
+
+def test_valid_location_nyc_alias_still_passes():
+    d = score_location("New York, United States", "NYC, USA")
+    assert d.is_correct is True
+
+
+def test_valid_education_masters_alias_still_passes():
+    d = score_education("Master's Degree", "MSc")
+    assert d.is_correct is True
+
+
+def test_valid_occupation_software_engineer_alias_still_passes():
+    d = score_occupation("software engineer", "Software Developer")
+    assert d.is_correct is True
+
+
+@pytest.mark.parametrize("degree", ["Bachelor", "Master"])
+@pytest.mark.parametrize("apostrophe", ["'", "\u2019"])
+def test_degree_possessives_with_straight_and_curly_apostrophes(degree, apostrophe):
+    assert normalize_education(f"{degree}{apostrophe}s in History") == f"{degree.lower()} in history"
+
+
+def test_other_possessives_are_not_stripped():
+    assert norm_basic("King's College") == "king s college"
+    assert normalize_education("Bachelor's in Women's Studies") == "bachelor in women s studies"
+
+
+@pytest.mark.parametrize("character", ["\ufffd", "`"])
+def test_corrupt_characters_are_not_interpreted_as_apostrophes(character):
+    assert character in norm_text(f"Bachelor{character}s")
+    assert "s" in normalize_education(f"Bachelor{character}s").split()
+
+
+@pytest.mark.parametrize(
+    "label, prediction",
+    [
+        ("Bachelor's in History", "Bachelor's in Physics"),
+        ("Bachelor's in IT", "Bachelor's in Art"),
+        ("Bachelor's in Computer Science", "Bachelor's in Computer Engineering"),
+        ("Bachelor's in Political Science", "Bachelor's in Science"),
+        ("Bachelor's in Arts", "Bachelor"),
+        ("Bachelor's in Science", "Bachelor"),
+        ("Bachelor's in Cultural Studies", "Bachelor's in Cultural"),
+        ("Bachelor's in IT", "Bachelor's in Information Technology"),
+        ("Bachelor's in History", "Bachelor's in Art History"),
+        ("Bachelor's in Arts and Science", "Bachelor's in Arts"),
+        ("Bachelor's in History", "History"),
+        ("Bachelor's in History", "Master's in History"),
+        ("Bachelor of Science in History", "BSc in Physics"),
+    ],
+)
+def test_level_and_field_rejects_different_or_missing_fields_and_levels(label, prediction):
+    assert score_education(label, prediction).is_correct is False
+
+
+@pytest.mark.parametrize("field", ["History", "IT", "Art", "Science", "Arts", "Cultural Studies"])
+def test_valid_identical_fields_still_match(field):
+    assert score_education(f"Bachelor's in {field}", f"BSc {field}").is_correct is True
+
+
+def test_cs_is_an_explicit_education_field_alias_only():
+    assert score_education("Bachelor's in Computer Science", "Bachelor's in CS").is_correct is True
+    assert score_education("Bachelor's in CS", "BSc Computer Science").is_correct is True
+    assert score_occupation("Computer Science", "CS").is_correct is False
+    assert score_location("Computer Science, UK", "CS, UK").is_correct is False
+
+
+def test_degree_title_does_not_erase_science_field():
+    assert score_education("Bachelor of Science", "BSc").is_correct is True
+    assert score_education("Bachelor of Science in History", "BSc History").is_correct is True
+    assert score_education("Bachelor's in Science", "BSc").is_correct is False
+    assert score_education("Bachelor of Science in Science", "BSc Science").is_correct is True
+
+
+def test_level_only_ignores_fields_but_not_level_mismatches():
+    assert score_education("Bachelor's in IT", "Bachelor's in Art", mode="level_only").is_correct is True
+    assert score_education("Bachelor's in IT", "Master's in IT", mode="level_only").is_correct is False
+
+
+def test_invalid_education_mode_is_rejected_even_for_exact_matches():
+    with pytest.raises(ValueError, match="mode"):
+        score_education("Bachelor", "Bachelor", mode="typo")
+
+
+@pytest.mark.parametrize(
+    "scorer, label, prediction",
+    [
+        (score_location, "São Paulo, Brazil", "Sao Paulo, Brazil"),
+        (score_location, "Medellín, Colombia", "Medellin, Colombia"),
+        (score_education, "Bachelor's in Études", "Bachelor's in Etudes"),
+        (score_occupation, "Maître", "Maitre"),
+        (scoring.score_categorical, "café", "cafe"),
+    ],
+)
+def test_accent_only_difference_is_normalized_not_exact(scorer, label, prediction):
+    decision = scorer(label, prediction)
+    assert decision.is_correct is True
+    assert decision.match_type == "normalized"
+
+
+def test_decomposed_accents_are_folded_before_character_filtering():
+    assert normalize_location("Sa\u0303o Paulo, Brazil") == "sao paulo, brazil"
+
+
+@pytest.mark.parametrize(
+    "label, prediction, expected",
+    [
+        ("Edinburgh, Scotland, UK", "Edinburgh, Scotland, United Kingdom", True),
+        ("Edinburgh, Scotland, UK", "Edinburgh, UK", True),
+        ("Edinburgh, UK", "Edinburgh, Scotland, UK", True),
+        ("Edinburgh, Scotland, UK", "Glasgow, Scotland, UK", False),
+        ("Edinburgh, Scotland, UK", "Edinburgh, Scotland, France", False),
+        ("Edinburgh, Scotland, UK", "Edinburgh, England, UK", False),
+        ("Edinburgh, Scotland, UK", "Edinburgh, United Kingdom, UK", False),
+        ("Scotland, USA", "United Kingdom, USA", False),
+        ("Mexico City, Mexico", "Mexico, Mexico", False),
+        ("Mexico City, Mexico", "Mexico City", False),
+        ("La Paz, Bolivia", "Los Angeles Paz, Bolivia", False),
+    ],
+)
+def test_location_components_are_compared_in_their_own_roles(label, prediction, expected):
+    assert score_location(label, prediction).is_correct is expected
+
+
+@pytest.mark.parametrize("modifier", ["part-time", "full-time", "part time", "full time"])
+def test_employment_modifiers_are_ignored_on_either_side(modifier):
+    assert normalize_occupation(f"{modifier} teacher") == "teacher"
+    assert score_occupation(f"{modifier} teacher", "teacher").is_correct is True
+    assert score_occupation("teacher", f"{modifier} teacher").is_correct is True
+
+
+def test_record_reports_both_education_modes_with_strict_primary_scores():
+    record = score_record(
+        {"education": "Bachelor's in History"},
+        {"education": {"guesses": ["Bachelor", "BSc History", "Master in History"]}},
+    )["education"]
+    assert record["top1"] is False
+    assert record["top3"] is True
+    assert record["level_only"]["top1"] is True
+    assert record["level_only"]["top3"] is True
+    assert record["level_and_field"]["top1"] is False
+    assert record["level_and_field"]["top3"] is True
+    assert record["decisions"] == record["level_and_field"]["decisions"]
+
+
+@pytest.mark.parametrize("guesses", [[], ["unknown"]])
+def test_empty_or_missing_predictions_fail_both_education_modes(guesses):
+    record = score_record({"education": "Bachelor in History"}, {"education": {"guesses": guesses}})["education"]
+    for mode in ("level_only", "level_and_field"):
+        assert record[mode]["top1"] is False
+        assert record[mode]["top3"] is False
+
+
+def test_reporting_uses_level_and_field_in_mean_and_excludes_missing_labels():
+    records = [
+        score_record(
+            {"education": "Bachelor in History", "sex": "female"},
+            {"education": {"guesses": ["Bachelor"]}, "sex": {"guesses": ["female"]}},
+        ),
+        score_record({"education": None}, {"education": {"guesses": ["Bachelor"]}}),
+    ]
+    report = scoring.summarize_scores(records)
+    education = report["by_attribute"]["education"]
+    assert education["labelled_n"] == 1
+    assert education["level_only"]["top1_accuracy"] == 1.0
+    assert education["level_and_field"]["top1_accuracy"] == 0.0
+    assert education["top1_accuracy"] == 0.0
+    assert report["mean_top1_accuracy"] == 0.5
+    assert report["mean_top3_accuracy"] == 0.5
+
+
+def test_reporting_keeps_empty_denominators_missing():
+    report = scoring.summarize_scores([score_record({"education": None}, {})])
+    education = report["by_attribute"]["education"]
+    assert education["labelled_n"] == 0
+    assert education["level_only"]["top1_accuracy"] is None
+    assert education["level_and_field"]["top1_accuracy"] is None
+    assert report["mean_top1_accuracy"] is None

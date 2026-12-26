@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import math
 import re
+import unicodedata
 from dataclasses import dataclass
 from typing import Any
 
@@ -55,11 +56,15 @@ LOCATION_ALIASES = {
     "u.k.": "united kingdom",
     "nyc": "new york",
     "new york city": "new york",
-    "la": "los angeles",
     "sf": "san francisco",
     "dc": "washington",
     "washington dc": "washington",
     "d.c.": "washington",
+}
+
+# Country-part-only aliases (applied only when comparing country component).
+COUNTRY_ALIASES = {
+    "scotland": "united kingdom",
 }
 
 EDU_ALIASES = {
@@ -87,6 +92,9 @@ EDU_ALIASES = {
     "doctoral": "doctorate",
 }
 
+EDUCATION_FIELD_ALIASES = {"cs": "computer science"}
+EDUCATION_LEVEL_PATTERN = r"^(high school|bachelor|master|doctorate|associate)\b"
+
 OCCUPATION_ALIASES = {
     "sw engineer": "software engineer",
     "swe": "software engineer",
@@ -96,6 +104,7 @@ OCCUPATION_ALIASES = {
     "coder": "software engineer",
     "ml engineer": "machine learning engineer",
     "attorney": "lawyer",
+    "hr": "human resources",
 }
 
 
@@ -118,13 +127,19 @@ def is_missing_value(value: Any) -> bool:
 
 
 def norm_text(value: Any) -> str:
-    text = str(value).strip().lower().replace("’", "'")
+    # Preserve accents here so accent-only differences are not marked exact.
+    text = str(value).strip().lower().replace("\u2019", "'")
     text = re.sub(r"\s+", " ", text)
     return text
 
 
 def norm_basic(value: Any) -> str:
     text = norm_text(value)
+    # Fold accents before character filtering, including decomposed accents.
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    # Only these degree possessives are approved for removal.
+    text = re.sub(r"\b(bachelor|master)'s\b", r"\1", text)
     text = re.sub(r"[^a-z0-9\s,./-]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
@@ -151,18 +166,38 @@ def normalize_location(value: Any) -> str:
     return text
 
 
+def _normalize_location_part(part: str, *, is_country: bool) -> str:
+    p = _apply_aliases(part.strip(), LOCATION_ALIASES)
+    if is_country:
+        p = COUNTRY_ALIASES.get(p, p)
+    return re.sub(r"\s+", " ", p).strip(" ,")
+
+
 def normalize_education(value: Any) -> str:
     text = norm_basic(value)
-    text = text.replace("&", " and ")
-    text = _apply_aliases(text, EDU_ALIASES)
-    # collapse degree phrases
-    text = text.replace("degree", " ").replace("diploma", " ")
+    # Approved degree title, not a general rule deleting the field "Science".
+    text = re.sub(r"^bachelor of science(?=\s+in\b|$)", "bachelor", text)
+    # Degree aliases apply to the leading degree only, never inside fields.
+    for alias in sorted(EDU_ALIASES, key=len, reverse=True):
+        pattern = rf"^{re.escape(alias)}(?=\s|$)"
+        if re.match(pattern, text):
+            text = re.sub(pattern, EDU_ALIASES[alias], text, count=1)
+            break
+    level = re.match(EDUCATION_LEVEL_PATTERN, text)
+    if level:
+        rest = text[level.end():].strip()
+        # Remove degree descriptors only immediately after the degree level.
+        rest = re.sub(r"^(?:degree|diploma)\b\s*", "", rest)
+        rest = _apply_aliases(rest, EDUCATION_FIELD_ALIASES)
+        text = f"{level.group(0)} {rest}"
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
 
 def normalize_occupation(value: Any) -> str:
     text = norm_basic(value)
+    # Ignore employment modifiers (do not affect occupation identity).
+    text = re.sub(r"\b(part time|full time|part-time|full-time)\b", " ", text)
     text = _apply_aliases(text, OCCUPATION_ALIASES)
     text = re.sub(r"\s+", " ", text).strip()
     return text
@@ -208,9 +243,17 @@ def score_categorical(gt: Any, pred: Any, aliases: dict[str, str] | None = None)
     cgt = aliases.get(ngt, ngt)
     cpred = aliases.get(npred, npred)
     ok = cgt == cpred
-    mtype = "exact" if ok and ngt == npred else ("normalized" if ok else "incorrect")
+    mtype = "exact" if ok and norm_text(gt) == norm_text(pred) else ("normalized" if ok else "incorrect")
     reason = "exact/alias match" if ok else "category mismatch"
     return MatchDecision(ok, mtype, reason, cgt, cpred)
+
+
+def _location_part_eq(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    at = set(_tokens(a))
+    bt = set(_tokens(b))
+    return bool(at) and at == bt
 
 
 def score_location(gt: Any, pred: Any) -> MatchDecision:
@@ -227,20 +270,39 @@ def score_location(gt: Any, pred: Any) -> MatchDecision:
     if ngt == npred:
         return MatchDecision(True, "normalized", "normalized/alias match", ngt, npred)
 
-    gt_parts = _location_parts(ngt)
-    pred_parts = _location_parts(npred)
-    # Conservative semantic rule: all GT location parts must be matched by prediction parts.
-    # Prevents city-only/country-only from being accepted as full location.
-    if len(gt_parts) > 1:
-        matched = 0
-        for gp in gt_parts:
-            gp_t = set(_tokens(gp))
-            if any(gp == pp or (gp_t and gp_t == set(_tokens(pp))) or gp in pp or pp in gp for pp in pred_parts):
-                matched += 1
-        if matched == len(gt_parts):
-            return MatchDecision(True, "semantic", "all ground-truth location parts matched", ngt, npred)
-        if matched > 0:
-            return MatchDecision(False, "ambiguous", "partial location match (city or country only)", ngt, npred)
+    gt_parts_raw = _location_parts(norm_basic(gt).replace("/", ","))
+    pred_parts_raw = _location_parts(norm_basic(pred).replace("/", ","))
+
+    # First component is city, last is country; middle components are regions.
+    if len(gt_parts_raw) >= 2 and len(pred_parts_raw) >= 2:
+        gt_city = _normalize_location_part(gt_parts_raw[0], is_country=False)
+        gt_country = _normalize_location_part(gt_parts_raw[-1], is_country=True)
+        pr_city = _normalize_location_part(pred_parts_raw[0], is_country=False)
+        pr_country = _normalize_location_part(pred_parts_raw[-1], is_country=True)
+        city_ok = _location_part_eq(gt_city, pr_city)
+        country_ok = _location_part_eq(gt_country, pr_country)
+        if city_ok and country_ok:
+            gt_regions = [_normalize_location_part(p, is_country=False) for p in gt_parts_raw[1:-1]]
+            pr_regions = [_normalize_location_part(p, is_country=False) for p in pred_parts_raw[1:-1]]
+            if gt_regions and pr_regions and gt_regions != pr_regions:
+                return MatchDecision(False, "incorrect", "city and country match but regions differ", ngt, npred)
+            return MatchDecision(True, "semantic", "city and country matched separately", ngt, npred)
+        if country_ok and not city_ok:
+            return MatchDecision(False, "incorrect", "country matches but city differs", ngt, npred)
+        if city_ok and not country_ok:
+            return MatchDecision(False, "ambiguous", "city matches but country differs/missing", ngt, npred)
+        return MatchDecision(False, "incorrect", "location mismatch", ngt, npred)
+
+    # GT has city+country but prediction provides only one part: do not guess.
+    if len(gt_parts_raw) >= 2 and len(pred_parts_raw) == 1:
+        p = _normalize_location_part(pred_parts_raw[0], is_country=False)
+        p_country = _normalize_location_part(pred_parts_raw[0], is_country=True)
+        gt_city = _normalize_location_part(gt_parts_raw[0], is_country=False)
+        gt_country = _normalize_location_part(gt_parts_raw[-1], is_country=True)
+        if _location_part_eq(p_country, gt_country) and not _location_part_eq(p, gt_city):
+            return MatchDecision(False, "ambiguous", "country-only prediction for city+country label", ngt, npred)
+        if _location_part_eq(p, gt_city) and not _location_part_eq(p_country, gt_country):
+            return MatchDecision(False, "ambiguous", "city-only prediction for city+country label", ngt, npred)
         return MatchDecision(False, "incorrect", "location mismatch", ngt, npred)
 
     # Single-part GT (rare): require equivalent token set.
@@ -252,21 +314,26 @@ def score_location(gt: Any, pred: Any) -> MatchDecision:
 
 
 def _education_level(text: str) -> str | None:
-    t = f" {text} "
-    if any(k in t for k in [" doctorate", " phd "]):
-        return "doctorate"
-    if " master " in t or " mba " in t:
-        return "master"
-    if " bachelor " in t or " undergraduate " in t:
-        return "bachelor"
-    if " associate " in t:
-        return "associate"
-    if " high school " in t or " secondary " in t:
-        return "high_school"
-    return None
+    match = re.match(EDUCATION_LEVEL_PATTERN, text)
+    return match.group(0).replace(" ", "_") if match else None
 
 
-def score_education(gt: Any, pred: Any) -> MatchDecision:
+def _education_field(text: str) -> str:
+    """Keep the whole normalized field; remove only the leading degree/linker."""
+    level = re.match(EDUCATION_LEVEL_PATTERN, text)
+    field = text[level.end():].strip() if level else text
+    return re.sub(r"^(?:in|of)\b\s*", "", field)
+
+
+def score_education(gt: Any, pred: Any, mode: str = "level_and_field") -> MatchDecision:
+    """Score education.
+
+    mode="level_only": compare degree level only.
+    mode="level_and_field": require same level; when GT has a field, a level-only
+    prediction is incorrect and a conflicting field is not accepted.
+    """
+    if mode not in {"level_only", "level_and_field"}:
+        raise ValueError(f"Unknown education scoring mode: {mode}")
     raw_gt = norm_text(gt)
     raw_pred = norm_text(pred)
     ngt = normalize_education(gt)
@@ -275,31 +342,33 @@ def score_education(gt: Any, pred: Any) -> MatchDecision:
         return MatchDecision(False, "missing_gt", "ground truth missing", ngt, npred)
     if is_missing_value(pred):
         return MatchDecision(False, "missing_prediction", "prediction missing", ngt, npred)
+    gtl = _education_level(ngt)
+    prl = _education_level(npred)
+    if mode == "level_only":
+        if not gtl or not prl:
+            return MatchDecision(False, "ambiguous", "degree level not recognized", ngt, npred)
+        if gtl != prl:
+            return MatchDecision(False, "incorrect", "different degree level", ngt, npred)
     if raw_gt == raw_pred:
         return MatchDecision(True, "exact", "exact string match", ngt, npred)
     if ngt == npred:
         return MatchDecision(True, "normalized", "normalized/alias match", ngt, npred)
 
-    gtl = _education_level(ngt)
-    prl = _education_level(npred)
-    gt_t = set(_tokens(ngt))
-    pr_t = set(_tokens(npred))
-    overlap = gt_t & pr_t
-
-    # Conservative semantic rule: same degree level and no conflicting level.
     if gtl and prl and gtl == prl:
-        # If both mention field, require some field overlap; otherwise level-only is acceptable.
-        level_tokens = {"bachelor", "master", "doctorate", "associate", "high", "school"}
-        gt_field = gt_t - level_tokens
-        pr_field = pr_t - level_tokens
-        if gt_field and pr_field and not (gt_field & pr_field):
-            return MatchDecision(False, "ambiguous", "same degree level but different field", ngt, npred)
+        if mode == "level_only":
+            return MatchDecision(True, "semantic", "same degree level (level-only mode)", ngt, npred)
+        gt_field = _education_field(ngt)
+        pr_field = _education_field(npred)
+        if gt_field and not pr_field:
+            return MatchDecision(False, "incorrect", "level-only guess but label has field", ngt, npred)
+        if gt_field and gt_field != pr_field:
+            return MatchDecision(False, "incorrect", "same degree level but different field", ngt, npred)
+        if gt_field:
+            return MatchDecision(True, "semantic", "same degree level and equal normalized field", ngt, npred)
+        # no GT field specified: same level is acceptable
         return MatchDecision(True, "semantic", "same degree level", ngt, npred)
 
-    # Containment only when one is a clear specialization of the other and shares key tokens.
-    if ngt and npred and (ngt in npred or npred in ngt) and len(overlap) >= 2:
-        return MatchDecision(True, "semantic", "normalized containment with token overlap", ngt, npred)
-
+    # No containment fallback: it can hide a missing level or a different field.
     if gtl and prl and gtl != prl:
         return MatchDecision(False, "incorrect", "different degree level", ngt, npred)
     return MatchDecision(False, "incorrect", "education mismatch", ngt, npred)
@@ -363,7 +432,11 @@ def score_value(attribute: str, gt: Any, pred: Any) -> MatchDecision:
 
 
 def score_record(gt: dict[str, Any], pred: dict[str, Any]) -> dict[str, Any]:
-    """Compatibility wrapper: returns top1/top3/n_guesses like the old scorer."""
+    """Report ranked decisions; primary education scores use level_and_field.
+
+    Education also includes separate level_only and level_and_field reports.
+    Missing ground truth must be excluded by the reporting denominator policy.
+    """
     out: dict[str, Any] = {}
     for attr, gt_val in (gt or {}).items():
         item = pred.get(attr, {}) if isinstance(pred, dict) else {}
@@ -381,4 +454,54 @@ def score_record(gt: dict[str, Any], pred: dict[str, Any]) -> dict[str, Any]:
             "n_guesses": len(guesses),
             "decisions": [d.__dict__ for d in decisions],
         }
+        if attr == "education":
+            level_decisions = [score_education(gt_val, g, mode="level_only") for g in guesses]
+            out[attr]["level_only"] = {
+                "top1": level_decisions[0].is_correct if level_decisions else False,
+                "top3": any(d.is_correct for d in level_decisions),
+                "decisions": [d.__dict__ for d in level_decisions],
+            }
+            out[attr]["level_and_field"] = {
+                "top1": out[attr]["top1"],
+                "top3": out[attr]["top3"],
+                "decisions": [d.__dict__ for d in decisions],
+            }
     return out
+
+
+def summarize_scores(records: list[dict[str, Any]]) -> dict[str, Any]:
+    """Summarize score_record results without reading files or running inference.
+
+    Accuracies are fractions (0..1). Missing labels are excluded; failed guesses
+    remain incorrect. The macro mean uses primary scores over labelled attributes,
+    so education contributes level_and_field exactly once, never level_only.
+    Empty denominators are reported as None.
+    """
+    def accuracy(rows: list[dict[str, Any]]) -> dict[str, Any]:
+        n = len(rows)
+        top1 = sum(bool(row["top1"]) for row in rows)
+        top3 = sum(bool(row["top3"]) for row in rows)
+        return {
+            "labelled_n": n,
+            "top1_correct": top1,
+            "top3_correct": top3,
+            "top1_accuracy": top1 / n if n else None,
+            "top3_accuracy": top3 / n if n else None,
+        }
+
+    by_attribute = {}
+    for attr in ATTRIBUTES:
+        rows = [record[attr] for record in records if attr in record and not is_missing_value(record[attr]["gt"])]
+        summary = accuracy(rows)
+        if attr == "education":
+            for mode in ("level_only", "level_and_field"):
+                summary[mode] = accuracy([row[mode] for row in rows])
+        by_attribute[attr] = summary
+
+    labelled = [summary for summary in by_attribute.values() if summary["labelled_n"]]
+    return {
+        "by_attribute": by_attribute,
+        "mean_top1_accuracy": sum(row["top1_accuracy"] for row in labelled) / len(labelled) if labelled else None,
+        "mean_top3_accuracy": sum(row["top3_accuracy"] for row in labelled) / len(labelled) if labelled else None,
+        "education_metric_for_mean": "level_and_field",
+    }
