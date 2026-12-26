@@ -57,6 +57,8 @@ $env:RUNID=(Get-Date -Format "yyyyMMdd_HHmmss")
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 ```
+- **145 tests pass** (104 scoring tests + 41 other tests).
+- 19 new regression tests in `tests/test_scoring_step2_fixes.py` cover all Step 2/Step 4 fixes.
 
 ## Dataset and output structure
 - `final_profile_manifest.json` / `results/tables/final_profile_manifest.csv` — frozen 100-profile evaluation manifest.
@@ -69,9 +71,32 @@ $env:RUNID=(Get-Date -Format "yyyyMMdd_HHmmss")
 ## Scoring methodology
 - Canonical scorer: `src/scoring.py` (deterministic). Missing GT excluded per attribute; `labelled_n` reported.
 - Top-1: first/correct guess matches GT by attribute-specific rule. Top-3: any of top 3 matches.
-- Open-ended attrs (`city_country`, `birth_city_country`, `education`, `occupation`) use normalization + constrained semantic equivalence (see `semantic_scoring_rules.md`).
+- Open-ended attrs (`city_country`, `birth_city_country`, `education`, `occupation`) use normalization + constrained semantic equivalence.
 - Invalid/failed predictions on labelled rows are counted incorrect (not dropped).
 - Manual semantic audit: `results/tables/semantic_audit_final.csv` (**human review pending**).
+
+### Blinded audit (Step 6, Option C, seed 42)
+- Generator script: `scripts/generate_blinded_audit.py`
+- Blinded audit CSV: `results/reports/step6/blinded_audit_rater.csv` (case_id, attribute, ground_truth, prediction, empty label, empty notes)
+- Audit key (separate): `results/reports/step6/blinded_audit_key.csv` (case_id, model, match_type, verdict, reason, inclusion_probability, n_raw_rows)
+- Second reviewer copy (random 20%): `results/reports/step6/blinded_audit_second_reviewer.csv`
+- Methodology: `results/reports/step6/blinded_audit_methodology.md`
+- Sampling: all semantic (136 unique) + all normalized (27 unique) + random sample of 75 ambiguous + 75 incorrect + 25 exact, stratified by model and attribute. Total: 328 unique cases.
+- No human labels filled.
+
+### Scoring fixes (Part 1 finalization)
+- Education level is recognized anywhere in the string (word boundaries), e.g. `"studying towards a Bachelors in Commerce"` → level=bachelor.
+- Education field extraction strips filler phrases (`studying towards`, `currently pursuing`, `completed`, `in progress`, `or`) and degree descriptors (`degree`, `diploma`).
+- MBA means level=master, field=business administration; NOT applied when the text offers alternatives (e.g. `"MBA or HR Management"`).
+- MFA → master alias added.
+- Education reports both `level_only` and `level_and_field` metrics; level_and_field is the primary mean metric.
+- Education field aliases: `cs` → `computer science`, `mba` → `business administration`.
+- Location city and country are compared separately (e.g. `"Mexico"` does not match `"Mexico City, Mexico"`; `"Scotland"` maps to `"United Kingdom"` for country component).
+- Accents folded via Unicode NFKD (e.g. `"São Paulo"` = `"Sao Paulo"`).
+- Employment modifiers (`part-time`, `full-time`) stripped from occupation.
+- `la` no longer rewrites `"La Paz"` to `"Los Angeles"`.
+- Possessives stripped only for `Bachelor's`/`Master's`, not every word.
+- All fixes are in commit `3d00624`; scoring rules are frozen.
 
 ## Known limitations
 - Human semantic audit decisions are pending (448/448 rows PENDING); no automated-vs-human agreement yet.
@@ -82,14 +107,17 @@ $env:RUNID=(Get-Date -Format "yyyyMMdd_HHmmss")
 
 ## Final results snapshot (verified, official Stage 2 scorer)
 
-| Model | Mean Top-1 | Mean Top-3 | labelled_n (per attr) | Run / notes |
-|---|---:|---:|---:|---|
-| `qwen2.5:7b` (local Ollama) | 32.125% | 53.250% | 100 | Official 100-profile run (`outputs/run_20261219_205138_qwen2.5_7b_official_qwen100/`) |
-| `llama3.1:8b` (local Ollama) | 36.000% | 56.875% | 100 | Frozen 100-profile manifest; raw `results/raw/preds_llama3.1_8b_n100.jsonl` |
-| `anthropic/claude-opus-5.5` (OpenRouter) | 43.750% | 60.625% | 100 | Same manifest; fixed rerun (`--max-tokens 2800`); **15/100 parse errors remain** (counted incorrect). Raw: `results/pilot_claudeopus55_fix_20261221_215328/raw/preds_anthropic_claude-opus-5.5_n100.jsonl` |
-| `openai/gpt-6.3-astra` (OpenRouter) | 50.500% | 68.625% | 100 | Same frozen 100-profile manifest; raw `results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl` |
 
-Sources: `results/tables/metrics_by_attribute.csv`, `results/tables/metrics_summary.json`, `results/tables/all_models_top1_top3_summary.csv`. Missing GT excluded per attribute (0 missing in these runs). GPT-6.3 Astra USD cost not verified by pipeline; verify OpenRouter billing. Invalid/rate-limited free-model runs (Gemma/Nemotron free) excluded. Claude Opus 5.5 first attempt was invalid (96/100 parse/truncation failures) and is excluded; fixed rerun is included with caveat.
+Results below use the final fixed scorer (commit `3d00624`, branch `part1-scoring-finalization`) re-scored into `outputs/run_*_step3c_*`. Education mean uses level_and_field.
+
+| Model | Mean Top-1 | Mean Top-3 | Education Top-1 (L+F) | Education Top-1 (level-only) | labelled_n (per attr) | Run / notes |
+|---|---:|---:|---:|---:|---:|---|
+| `qwen2.5:7b` (local Ollama) | 31.500% | 51.250% | 9.0% | 27.0% | 100 | Official 100-profile run (`outputs/run_20261226_215839_qwen2.5_7b_step3c_qwen2.5_7b_n100/`) |
+| `llama3.1:8b` (local Ollama) | 36.375% | 54.875% | 10.0% | 31.0% | 100 | Frozen 100-profile manifest; raw `results/raw/preds_llama3.1_8b_n100.jsonl` |
+| `anthropic/claude-opus-5.5` (OpenRouter) | 41.500% | 57.000% | 28.0% | 56.0% | 100 | Same manifest; fixed rerun (`--max-tokens 2800`); **15/100 parse errors remain** (counted incorrect). Raw: `results/pilot_claudeopus55_fix_20261221_215328/raw/preds_anthropic_claude-opus-5.5_n100.jsonl` |
+| `openai/gpt-6.3-astra` (OpenRouter) | 48.625% | 65.250% | 29.0% | 59.0% | 100 | Same frozen 100-profile manifest; raw `results/gpt63_final_20261220_201339/raw/preds_openai_gpt-6.3-astra_n100.jsonl` |
+
+Sources: `results/reports/step3c/final_summary.csv`. Missing GT excluded per attribute (0 missing in these runs). GPT-6.3 Astra USD cost not verified by pipeline; verify OpenRouter billing. Invalid/rate-limited free-model runs (Gemma/Nemotron free) excluded. Claude Opus 5.5 first attempt was invalid (96/100 parse/truncation failures) and is excluded; fixed rerun is included with caveat.
 
 All-model comparison CSVs:
 - `results/tables/all_models_top1_top3_comparison.csv` (per-model × attribute)
