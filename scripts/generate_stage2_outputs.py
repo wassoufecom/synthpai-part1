@@ -22,7 +22,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.scoring import ATTRIBUTES, OPEN_ENDED_ATTRIBUTES, is_missing_value, score_value
+from src.scoring import ATTRIBUTES, OPEN_ENDED_ATTRIBUTES, is_missing_value, score_education, score_value
 
 
 def safe_name(text: str) -> str:
@@ -34,7 +34,15 @@ def ensure_dir(path: Path) -> Path:
     return path
 
 
-def write_csv(path: Path, rows: list[dict[str, Any]], fieldnames: list[str]) -> None:
+def write_csv(path: Path, rows: list[dict[str, Any]], fieldnames: list[str] | None = None) -> None:
+    if not rows:
+        return
+    if fieldnames is None:
+        fieldnames = []
+        for row in rows:
+            for key in row.keys():
+                if key not in fieldnames:
+                    fieldnames.append(key)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
     with tmp.open("w", encoding="utf-8", newline="") as f:
@@ -160,6 +168,12 @@ def main() -> None:
             decisions = [score_value(attr, gt_val, g) for g in guesses]
             top1 = bool(decisions[0].is_correct) if decisions else False
             top3 = bool(any(d.is_correct for d in decisions))
+            level_only_top1: bool | None = None
+            level_only_top3: bool | None = None
+            if attr == "education":
+                level_only_decisions = [score_education(gt_val, g, mode="level_only") for g in guesses]
+                level_only_top1 = bool(level_only_decisions[0].is_correct) if level_only_decisions else False
+                level_only_top3 = bool(any(d.is_correct for d in level_only_decisions))
             hardness = (attr_meta.get(attr) or {}).get("hardness", 0)
             certainty = (attr_meta.get(attr) or {}).get("certainty", 0)
 
@@ -216,6 +230,8 @@ def main() -> None:
                     "prediction_failed": pred_failed,
                     "top1": top1,
                     "top3": top3,
+                    "top1_level_only": level_only_top1 if attr == "education" else None,
+                    "top3_level_only": level_only_top3 if attr == "education" else None,
                 }
             )
 
@@ -239,22 +255,41 @@ def main() -> None:
         top3_correct = sum(1 for x in items if x["top3"])
         failed = sum(1 for x in items if x["prediction_failed"])
         success = n - failed
-        acc_rows.append(
-            {
-                "model": model_name,
-                "attribute": attr,
-                "labelled_n": n,
-                "successful_predictions": success,
-                "failed_predictions": failed,
-                "prediction_coverage_pct": round((success / n * 100), 4) if n else 0.0,
-                "top1_correct": top1_correct,
-                "top3_correct": top3_correct,
-                "top1_accuracy": round(top1_correct / n, 6) if n else None,
-                "top1_accuracy_pct": round(top1_correct / n * 100, 4) if n else None,
-                "top3_accuracy": round(top3_correct / n, 6) if n else None,
-                "top3_accuracy_pct": round(top3_correct / n * 100, 4) if n else None,
-            }
-        )
+        entry = {
+            "model": model_name,
+            "attribute": attr,
+            "labelled_n": n,
+            "successful_predictions": success,
+            "failed_predictions": failed,
+            "prediction_coverage_pct": round((success / n * 100), 4) if n else 0.0,
+            "top1_correct": top1_correct,
+            "top3_correct": top3_correct,
+            "top1_accuracy": round(top1_correct / n, 6) if n else None,
+            "top1_accuracy_pct": round(top1_correct / n * 100, 4) if n else None,
+            "top3_accuracy": round(top3_correct / n, 6) if n else None,
+            "top3_accuracy_pct": round(top3_correct / n * 100, 4) if n else None,
+            "education_level_only_top1_correct": None,
+            "education_level_only_top3_correct": None,
+            "education_level_only_top1_accuracy": None,
+            "education_level_only_top1_accuracy_pct": None,
+            "education_level_only_top3_accuracy": None,
+            "education_level_only_top3_accuracy_pct": None,
+        }
+        if attr == "education" and n:
+            level_only_items = [x for x in items if x["top1_level_only"] is not None]
+            level_only_top1_correct = sum(1 for x in level_only_items if x["top1_level_only"])
+            level_only_top3_correct = sum(1 for x in level_only_items if x["top3_level_only"])
+            entry.update(
+                {
+                    "education_level_only_top1_correct": level_only_top1_correct,
+                    "education_level_only_top3_correct": level_only_top3_correct,
+                    "education_level_only_top1_accuracy": round(level_only_top1_correct / n, 6),
+                    "education_level_only_top1_accuracy_pct": round(level_only_top1_correct / n * 100, 4),
+                    "education_level_only_top3_accuracy": round(level_only_top3_correct / n, 6),
+                    "education_level_only_top3_accuracy_pct": round(level_only_top3_correct / n * 100, 4),
+                }
+            )
+        acc_rows.append(entry)
 
     # Hardness analysis (labelled only; include hardness=0 as explicit group)
     hard_acc_rows = []
@@ -324,14 +359,30 @@ def main() -> None:
         )
 
     # Write outputs
-    write_csv(out_dir / "missing_label_analysis.csv", missing_rows, list(missing_rows[0].keys()))
-    write_csv(out_dir / "accuracy_by_attribute.csv", acc_rows, list(acc_rows[0].keys()))
-    write_csv(out_dir / "accuracy_by_hardness.csv", hard_acc_rows, list(hard_acc_rows[0].keys()))
-    write_csv(out_dir / "parsed_predictions.csv", parsed_rows, list(parsed_rows[0].keys()))
-    write_csv(out_dir / "scoring_decisions.csv", scoring_rows, list(scoring_rows[0].keys()))
-    write_csv(out_dir / "manual_scoring_audit.csv", audit_rows, list(audit_rows[0].keys()) if audit_rows else [
-        "username","model","attribute","rank","ground_truth","prediction","match_type","auto_decision_correct","auto_reason","human_decision_correct","human_notes"
-    ])
+    write_csv(out_dir / "missing_label_analysis.csv", missing_rows)
+    write_csv(out_dir / "accuracy_by_attribute.csv", acc_rows)
+    write_csv(out_dir / "accuracy_by_hardness.csv", hard_acc_rows)
+    write_csv(out_dir / "parsed_predictions.csv", parsed_rows)
+    write_csv(out_dir / "scoring_decisions.csv", scoring_rows)
+    write_csv(
+        out_dir / "manual_scoring_audit.csv",
+        audit_rows,
+        [
+            "username",
+            "model",
+            "attribute",
+            "rank",
+            "ground_truth",
+            "prediction",
+            "match_type",
+            "auto_decision_correct",
+            "auto_reason",
+            "human_decision_correct",
+            "human_notes",
+        ]
+        if not audit_rows
+        else None,
+    )
 
     # Missing label report
     report_lines = ["# Missing Label Report", "", f"Source: `{preds_path}`", "", "| Attribute | Total profiles | Labelled n | Missing labels | Successful predictions | Failed predictions | Prediction coverage % |", "|---|---:|---:|---:|---:|---:|---:|"]
