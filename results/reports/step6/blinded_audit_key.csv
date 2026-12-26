@@ -1,0 +1,329 @@
+case_id,model,match_type,verdict,reason,inclusion_probability,n_raw_rows
+case_0226,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0147,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['environmental']),0.331858,1
+case_0158,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['marine']),0.331858,1
+case_0132,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0167,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['political']),0.331858,1
+case_0135,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0183,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0047,llama3.1:8b,normalized,correct,normalized/alias match,1.0,1
+case_0078,anthropic/claude-opus-5.5,incorrect,incorrect,same degree level but different field,1.0,1
+case_0012,llama3.1:8b,normalized,correct,normalized/alias match,1.0,2
+case_0034,qwen2.5:7b,incorrect,incorrect,country matches but city differs,0.06812,1
+case_0239,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0263,llama3.1:8b,exact,correct,exact string match,0.06812,1
+case_0020,openai/gpt-6.3-astra,incorrect,incorrect,country matches but city differs,0.06812,1
+case_0213,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['manager']),0.331858,1
+case_0218,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0247,qwen2.5:7b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['health']),0.331858,1
+case_0145,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0039,anthropic/claude-opus-5.5,incorrect,incorrect,country matches but city differs,1.0,1
+case_0162,openai/gpt-6.3-astra,exact,correct,exact string match,0.06812,1
+case_0174,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0285,qwen2.5:7b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['retail']),0.331858,1
+case_0319,qwen2.5:7b,incorrect,incorrect,occupation mismatch,1.0,1
+case_0262,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['music']),0.331858,1
+case_0067,llama3.1:8b,incorrect,incorrect,different degree level,1.0,1
+case_0038,openai/gpt-6.3-astra,incorrect,incorrect,country matches but city differs,1.0,1
+case_0219,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['environmental']),0.331858,1
+case_0073,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,2
+case_0267,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['music']),0.331858,1
+case_0002,llama3.1:8b,incorrect,incorrect,location mismatch,0.021626,1
+case_0242,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['designer']),0.331858,1
+case_0223,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['environmental']),0.331858,1
+case_0171,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0189,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['driver']),0.331858,1
+case_0291,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0101,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,5
+case_0019,qwen2.5:7b,incorrect,incorrect,location mismatch,0.06812,1
+case_0294,llama3.1:8b,normalized,correct,normalized/alias match,1.0,2
+case_0204,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0220,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['environmental']),0.331858,1
+case_0193,openai/gpt-6.3-astra,exact,correct,exact string match,0.06812,1
+case_0180,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,2
+case_0289,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0322,anthropic/claude-opus-5.5,exact,correct,exact string match,0.06812,1
+case_0026,llama3.1:8b,exact,correct,exact string match,0.06812,2
+case_0166,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['analyst']),0.331858,1
+case_0105,llama3.1:8b,incorrect,incorrect,level-only guess but label has field,1.0,1
+case_0106,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0027,openai/gpt-6.3-astra,exact,correct,exact string match,0.06812,1
+case_0011,llama3.1:8b,normalized,correct,normalized/alias match,1.0,2
+case_0206,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0049,qwen2.5:7b,normalized,correct,normalized/alias match,1.0,1
+case_0006,llama3.1:8b,incorrect,incorrect,location mismatch,1.0,1
+case_0227,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0054,llama3.1:8b,exact,correct,exact string match,0.06812,1
+case_0035,qwen2.5:7b,exact,correct,exact string match,0.06812,1
+case_0159,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['marine']),0.331858,1
+case_0300,openai/gpt-6.3-astra,ambiguous,ambiguous,"related but not equivalent occupation (overlap=['health', 'public'])",0.331858,1
+case_0299,anthropic/claude-opus-5.5,ambiguous,ambiguous,"related but not equivalent occupation (overlap=['health', 'public'])",0.331858,1
+case_0157,anthropic/claude-opus-5.5,incorrect,incorrect,occupation mismatch,1.0,1
+case_0100,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,2
+case_0087,llama3.1:8b,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0273,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0209,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0107,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0224,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['fashion']),0.331858,1
+case_0155,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,2
+case_0104,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0205,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0179,qwen2.5:7b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['professor']),0.331858,1
+case_0188,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['manager']),0.331858,1
+case_0327,anthropic/claude-opus-5.5,incorrect,incorrect,occupation mismatch,0.331858,1
+case_0181,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0075,qwen2.5:7b,incorrect,incorrect,level-only guess but label has field,1.0,1
+case_0114,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0094,anthropic/claude-opus-5.5,incorrect,incorrect,education mismatch,1.0,1
+case_0310,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['engineer']),0.331858,1
+case_0123,qwen2.5:7b,incorrect,incorrect,education mismatch,1.0,1
+case_0133,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0248,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0089,qwen2.5:7b,normalized,correct,normalized/alias match,1.0,1
+case_0007,anthropic/claude-opus-5.5,incorrect,incorrect,location mismatch,1.0,2
+case_0060,openai/gpt-6.3-astra,exact,correct,exact string match,0.06812,2
+case_0092,anthropic/claude-opus-5.5,semantic,correct,same degree level,1.0,1
+case_0134,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0170,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0056,qwen2.5:7b,incorrect,incorrect,location mismatch,0.06812,1
+case_0085,anthropic/claude-opus-5.5,incorrect,incorrect,education mismatch,1.0,1
+case_0090,qwen2.5:7b,normalized,correct,normalized/alias match,1.0,4
+case_0203,llama3.1:8b,incorrect,incorrect,occupation mismatch,1.0,1
+case_0025,openai/gpt-6.3-astra,exact,correct,exact string match,0.06812,1
+case_0292,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0095,openai/gpt-6.3-astra,semantic,correct,same degree level,1.0,1
+case_0305,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['school']),0.331858,1
+case_0061,anthropic/claude-opus-5.5,incorrect,incorrect,location mismatch,0.06812,1
+case_0097,llama3.1:8b,incorrect,incorrect,level-only guess but label has field,1.0,1
+case_0074,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0212,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0269,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0254,llama3.1:8b,incorrect,incorrect,occupation mismatch,1.0,1
+case_0228,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0063,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0086,qwen2.5:7b,incorrect,incorrect,education mismatch,1.0,1
+case_0208,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,2
+case_0031,llama3.1:8b,normalized,correct,normalized/alias match,1.0,1
+case_0066,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,2
+case_0323,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0325,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['tourism']),0.331858,1
+case_0152,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0124,llama3.1:8b,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0119,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,2
+case_0008,qwen2.5:7b,incorrect,incorrect,location mismatch,1.0,1
+case_0318,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,2
+case_0091,anthropic/claude-opus-5.5,exact,correct,exact string match,0.06812,1
+case_0010,anthropic/claude-opus-5.5,incorrect,incorrect,location mismatch,1.0,1
+case_0163,qwen2.5:7b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['engineer']),0.331858,1
+case_0250,openai/gpt-6.3-astra,incorrect,incorrect,occupation mismatch,1.0,1
+case_0121,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0231,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['freelance']),0.331858,1
+case_0071,llama3.1:8b,incorrect,incorrect,education mismatch,1.0,1
+case_0251,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0266,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['music']),0.331858,1
+case_0044,llama3.1:8b,incorrect,incorrect,location mismatch,1.0,1
+case_0240,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0279,llama3.1:8b,normalized,correct,normalized/alias match,1.0,3
+case_0032,openai/gpt-6.3-astra,incorrect,incorrect,location mismatch,1.0,1
+case_0315,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0116,openai/gpt-6.3-astra,incorrect,incorrect,different degree level,1.0,1
+case_0304,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['retired']),0.331858,1
+case_0160,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['engineer']),0.331858,2
+case_0241,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0295,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0270,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0229,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0245,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0172,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0043,llama3.1:8b,incorrect,incorrect,location mismatch,1.0,1
+case_0122,openai/gpt-6.3-astra,incorrect,incorrect,different degree level,1.0,1
+case_0140,qwen2.5:7b,incorrect,incorrect,education mismatch,1.0,1
+case_0033,llama3.1:8b,exact,correct,exact string match,0.06812,1
+case_0261,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['music']),0.331858,1
+case_0018,anthropic/claude-opus-5.5,exact,correct,exact string match,0.06812,1
+case_0125,llama3.1:8b,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0022,llama3.1:8b,incorrect,incorrect,location mismatch,0.06812,1
+case_0021,anthropic/claude-opus-5.5,incorrect,incorrect,location mismatch,0.06812,1
+case_0148,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['designer']),0.331858,2
+case_0243,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,3
+case_0062,llama3.1:8b,incorrect,incorrect,location mismatch,0.06812,1
+case_0079,openai/gpt-6.3-astra,incorrect,incorrect,different degree level,1.0,1
+case_0210,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,4
+case_0178,openai/gpt-6.3-astra,incorrect,incorrect,occupation mismatch,0.331858,1
+case_0005,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,2
+case_0258,qwen2.5:7b,incorrect,incorrect,occupation mismatch,1.0,1
+case_0083,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0154,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0293,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0264,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['music']),0.331858,1
+case_0139,llama3.1:8b,incorrect,incorrect,different degree level,1.0,1
+case_0042,openai/gpt-6.3-astra,incorrect,incorrect,country matches but city differs,1.0,2
+case_0096,openai/gpt-6.3-astra,semantic,correct,same degree level,1.0,1
+case_0201,qwen2.5:7b,exact,correct,exact string match,0.06812,1
+case_0051,qwen2.5:7b,incorrect,incorrect,country matches but city differs,1.0,1
+case_0156,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0169,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,2
+case_0252,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0077,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,3
+case_0200,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0028,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,2
+case_0130,llama3.1:8b,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0046,anthropic/claude-opus-5.5,incorrect,incorrect,country matches but city differs,0.06812,1
+case_0129,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0246,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['inspector']),0.331858,1
+case_0001,qwen2.5:7b,incorrect,incorrect,location mismatch,0.021626,1
+case_0274,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0244,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['designer']),0.331858,1
+case_0313,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0076,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,2
+case_0202,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0311,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['engineer']),0.331858,1
+case_0232,llama3.1:8b,semantic,correct,ground truth contains specific prediction,1.0,2
+case_0284,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['editor']),0.331858,1
+case_0298,anthropic/claude-opus-5.5,ambiguous,ambiguous,"related but not equivalent occupation (overlap=['health', 'public'])",0.331858,1
+case_0278,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['bakery']),0.331858,1
+case_0030,anthropic/claude-opus-5.5,exact,correct,exact string match,0.06812,1
+case_0185,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0198,llama3.1:8b,incorrect,incorrect,occupation mismatch,0.331858,1
+case_0003,llama3.1:8b,normalized,correct,normalized/alias match,1.0,1
+case_0142,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['engineer']),0.331858,1
+case_0065,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0286,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['retail']),0.331858,1
+case_0271,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0196,qwen2.5:7b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['business']),0.331858,1
+case_0255,qwen2.5:7b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['professor']),0.331858,1
+case_0277,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0235,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['designer']),0.331858,2
+case_0153,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['health']),0.331858,1
+case_0109,qwen2.5:7b,incorrect,incorrect,education mismatch,1.0,1
+case_0297,llama3.1:8b,semantic,correct,prediction contains ground-truth occupation,1.0,2
+case_0272,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0161,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['engineer']),0.331858,1
+case_0040,llama3.1:8b,normalized,correct,normalized/alias match,1.0,5
+case_0029,anthropic/claude-opus-5.5,incorrect,incorrect,country matches but city differs,1.0,1
+case_0326,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['professor']),0.331858,1
+case_0281,llama3.1:8b,normalized,correct,normalized/alias match,1.0,2
+case_0283,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0127,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0131,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0221,qwen2.5:7b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['environmental']),0.331858,1
+case_0249,qwen2.5:7b,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0093,openai/gpt-6.3-astra,semantic,correct,same degree level,1.0,1
+case_0253,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0214,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['engineer']),0.331858,1
+case_0110,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0150,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0192,qwen2.5:7b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['consultant']),0.331858,1
+case_0222,llama3.1:8b,exact,correct,exact string match,0.06812,1
+case_0138,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0144,qwen2.5:7b,exact,correct,exact string match,0.06812,1
+case_0191,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0282,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0276,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0068,anthropic/claude-opus-5.5,incorrect,incorrect,same degree level but different field,1.0,1
+case_0260,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['marketing']),0.331858,1
+case_0118,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0165,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['manager']),0.331858,1
+case_0307,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,2
+case_0128,llama3.1:8b,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0168,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['analyst']),0.331858,1
+case_0234,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['designer']),0.331858,1
+case_0238,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0308,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0225,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0146,openai/gpt-6.3-astra,incorrect,incorrect,occupation mismatch,1.0,1
+case_0055,anthropic/claude-opus-5.5,exact,correct,exact string match,0.06812,1
+case_0316,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0069,qwen2.5:7b,incorrect,incorrect,education mismatch,1.0,1
+case_0103,llama3.1:8b,semantic,correct,same degree level and equal normalized field,1.0,2
+case_0081,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,3
+case_0207,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0009,llama3.1:8b,incorrect,incorrect,location mismatch,1.0,1
+case_0211,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['city']),0.331858,1
+case_0059,llama3.1:8b,incorrect,incorrect,location mismatch,0.06812,1
+case_0015,openai/gpt-6.3-astra,incorrect,incorrect,location mismatch,1.0,1
+case_0199,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['manager']),0.331858,1
+case_0197,qwen2.5:7b,incorrect,incorrect,occupation mismatch,0.331858,1
+case_0216,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['data']),0.331858,2
+case_0257,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0176,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,2
+case_0057,openai/gpt-6.3-astra,incorrect,incorrect,location mismatch,0.06812,1
+case_0268,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0287,llama3.1:8b,normalized,correct,normalized/alias match,1.0,1
+case_0164,llama3.1:8b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['engineer']),0.331858,1
+case_0256,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0070,llama3.1:8b,incorrect,incorrect,different degree level,1.0,2
+case_0098,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0237,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0265,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0324,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['manager']),0.331858,1
+case_0088,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,4
+case_0037,llama3.1:8b,semantic,correct,city and country matched separately,1.0,2
+case_0137,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0108,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,1
+case_0182,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0190,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0084,openai/gpt-6.3-astra,normalized,correct,normalized/alias match,1.0,1
+case_0187,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0233,anthropic/claude-opus-5.5,semantic,correct,ground truth contains specific prediction,1.0,2
+case_0296,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0290,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0052,anthropic/claude-opus-5.5,exact,correct,exact string match,0.06812,1
+case_0312,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['engineer']),0.331858,1
+case_0306,qwen2.5:7b,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0149,anthropic/claude-opus-5.5,exact,correct,exact string match,0.06812,1
+case_0117,openai/gpt-6.3-astra,incorrect,incorrect,level-only guess but label has field,1.0,1
+case_0024,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,6
+case_0036,llama3.1:8b,incorrect,incorrect,location mismatch,0.06812,2
+case_0099,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0186,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0151,qwen2.5:7b,incorrect,incorrect,occupation mismatch,1.0,1
+case_0041,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,2
+case_0194,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['business']),0.331858,1
+case_0064,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,3
+case_0275,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0236,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['designer']),0.331858,1
+case_0023,anthropic/claude-opus-5.5,incorrect,incorrect,country matches but city differs,0.06812,1
+case_0136,llama3.1:8b,incorrect,incorrect,different degree level,1.0,1
+case_0177,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['social']),0.331858,1
+case_0184,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0050,openai/gpt-6.3-astra,incorrect,incorrect,country matches but city differs,1.0,1
+case_0195,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['business']),0.331858,1
+case_0314,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0321,qwen2.5:7b,ambiguous,ambiguous,related but not equivalent occupation (overlap=['driver']),0.331858,1
+case_0173,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0111,anthropic/claude-opus-5.5,incorrect,incorrect,same degree level but different field,1.0,1
+case_0080,openai/gpt-6.3-astra,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0301,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['research']),0.331858,1
+case_0175,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,2
+case_0317,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0082,qwen2.5:7b,normalized,correct,normalized/alias match,1.0,1
+case_0004,anthropic/claude-opus-5.5,incorrect,incorrect,country matches but city differs,1.0,1
+case_0143,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['environmental']),0.331858,1
+case_0302,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0230,openai/gpt-6.3-astra,ambiguous,ambiguous,related but not equivalent occupation (overlap=['fashion']),0.331858,1
+case_0113,qwen2.5:7b,incorrect,incorrect,level-only guess but label has field,1.0,1
+case_0215,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0320,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['driver']),0.331858,1
+case_0102,anthropic/claude-opus-5.5,ambiguous,ambiguous,multiple degree levels detected,0.331858,1
+case_0288,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0014,llama3.1:8b,incorrect,incorrect,location mismatch,1.0,1
+case_0309,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0259,llama3.1:8b,exact,correct,exact string match,0.06812,1
+case_0120,openai/gpt-6.3-astra,incorrect,incorrect,different degree level,1.0,1
+case_0112,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,1
+case_0048,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,2
+case_0016,anthropic/claude-opus-5.5,exact,correct,exact string match,0.06812,1
+case_0017,llama3.1:8b,ambiguous,ambiguous,city matches but country differs/missing,0.331858,1
+case_0217,llama3.1:8b,incorrect,incorrect,occupation mismatch,0.331858,1
+case_0303,anthropic/claude-opus-5.5,ambiguous,ambiguous,related but not equivalent occupation (overlap=['retired']),0.331858,1
+case_0045,openai/gpt-6.3-astra,exact,correct,exact string match,0.06812,1
+case_0280,anthropic/claude-opus-5.5,semantic,correct,prediction contains ground-truth occupation,1.0,1
+case_0053,llama3.1:8b,ambiguous,ambiguous,country-only prediction for city+country label,0.331858,1
+case_0072,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,5
+case_0115,anthropic/claude-opus-5.5,normalized,correct,normalized/alias match,1.0,1
+case_0126,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0141,anthropic/claude-opus-5.5,semantic,correct,same degree level and equal normalized field,1.0,1
+case_0013,openai/gpt-6.3-astra,incorrect,incorrect,country matches but city differs,1.0,1
+case_0058,llama3.1:8b,incorrect,incorrect,location mismatch,0.06812,1
+case_0328,openai/gpt-6.3-astra,semantic,correct,prediction contains ground-truth occupation,1.0,1
