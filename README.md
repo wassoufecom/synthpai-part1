@@ -57,14 +57,14 @@ $env:RUNID=(Get-Date -Format "yyyyMMdd_HHmmss")
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 ```
-- **145 tests pass** (104 scoring tests + 41 other tests).
+- **145 tests pass** (123 scoring tests + 22 other tests).
 - 19 new regression tests in `tests/test_scoring_step2_fixes.py` cover all Step 2/Step 4 fixes.
 
 ## Dataset and output structure
 - `final_profile_manifest.json` / `results/tables/final_profile_manifest.csv` — frozen 100-profile evaluation manifest.
 - `results/raw/` — raw JSONL predictions (one line per profile). Preserved baselines included.
 - `results/gpt63_final_20261220_201339/` — GPT-6.3 Astra 100-profile run (raw + summaries/cost log).
-- `outputs/run_*` — official Stage 2 evaluation outputs (accuracy by attribute/hardness, missing-label analysis, parsed predictions, audit template).
+- `outputs/run_*` — official Stage 2 evaluation outputs (accuracy by attribute/hardness, missing-label analysis, parsed predictions, audit template). **Local only — not tracked in the repository.**
 - `results/tables/` — metrics, comparisons, audit, integrity, and final report tables.
 - `results/PART1_FINAL_REPORT.md` — final research-ready report (with limitations).
 
@@ -83,6 +83,7 @@ $env:RUNID=(Get-Date -Format "yyyyMMdd_HHmmss")
 - Methodology: `results/reports/step6/blinded_audit_methodology.md`
 - Sampling: all semantic (136 unique) + all normalized (27 unique) + random sample of 75 ambiguous + 75 incorrect + 25 exact, stratified by model and attribute. Total: 328 unique cases.
 - No human labels filled.
+- **WARNING: Inclusion probabilities are inconsistent** — incorrect and ambiguous rows show probability 1.0 despite being sampled from larger populations. The audit sample **must be redrawn before labelling**.
 
 ### Scoring fixes (Part 1 finalization)
 - Education level is recognized anywhere in the string (word boundaries), e.g. `"studying towards a Bachelors in Commerce"` → level=bachelor.

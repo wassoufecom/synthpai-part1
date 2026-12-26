@@ -3,7 +3,7 @@
 **Prepared for:** Dr. Peng  
 **Branch:** `part1-scoring-finalization`  
 **Repository:** `https://github.com/wassoufecom/synthpai-part1`  
-**Latest Commit:** `5307247`  
+**Latest Commit:** `5307247` (uncommitted changes staged)  
 **Date:** 2026-12-26
 
 ---
@@ -23,9 +23,9 @@ This project is an independent, reproducible implementation of **SynthPAI Part 1
 |------|-------|
 | Branch | `part1-scoring-finalization` |
 | Remote | `origin` → `https://github.com/wassoufecom/synthpai-part1.git` |
-| Latest commit | `5307247` |
+| Latest commit | `5307247` (uncommitted changes staged) |
 | Commit message | `docs: update README with scoring fixes, final results, and blinded audit` |
-| Status | Pushed to remote, working tree clean |
+| Status | Pushed to remote, changes staged but not committed |
 | No model or paid API calls made during this work |
 
 ### Commit History (this work)
@@ -107,7 +107,7 @@ Results use the final fixed scorer re-scored into `outputs/run_*_step3c_*`. Educ
 | `qwen2.5:7b` (local Ollama) | 31.500% | 51.250% | 9.0% | 27.0% | 100 | `outputs/run_20261226_215839_qwen2.5_7b_step3c_qwen2.5_7b_n100/` |
 | `llama3.1:8b` (local Ollama) | 36.375% | 54.875% | 10.0% | 31.0% | 100 | `outputs/run_20261226_215829_llama3.1_8b_step3c_llama3.1_8b_n100/` |
 | `anthropic/claude-opus-5.5` (OpenRouter) | 41.500% | 57.000% | 28.0% | 56.0% | 100 | `outputs/run_20261226_215840_anthropic_claude-opus-5.5_step3c_claude_opus55_n100/` |
-| `openai/gpt-6.3-astra` (OpenRouter) | 48.625% | 65.250% | 29.0% | 35.0% | 100 | `outputs/run_20261226_215840_openai_gpt-6.3-astra_step3c_gpt63_n100/` |
+| `openai/gpt-6.3-astra` (OpenRouter) | 48.625% | 65.250% | 29.0% | 59.0% | 100 | `outputs/run_20261226_215840_openai_gpt-6.3-astra_step3c_gpt63_n100/` |
 
 **Education level+field changes vs old scorer:** Education accuracy dropped for all models (old scorer was overly permissive, treating same-level different-field as correct). Level-only scores are higher because field mismatch is ignored.
 
@@ -161,10 +161,11 @@ Results use the final fixed scorer re-scored into `outputs/run_*_step3c_*`. Educ
 - **All semantic decisions** (136 unique) — auto-included, probability 1.0
 - **All normalized decisions** (27 unique) — auto-included, probability 1.0
 - **Random sample: 75 ambiguous** — probability 0.331858
-- **Random sample: 75 incorrect** — all 71 unique taken (probability 1.0, fewer than 75 available)
+- **Random sample: 75 incorrect** — 71 sampled, probability inconsistent
 - **Random sample: 25 exact** — 23 sampled, probability 0.068120
 - **Total unique cases: 328** (after deduplication by attribute + ground_truth + prediction)
 - **Second reviewer copy:** 66 rows (20% random sample)
+- **Inclusion probabilities are inconsistent** — the blind audit sample must be redrawn before labelling.
 
 ### Output Files
 | File | Contents |
@@ -182,7 +183,7 @@ Results use the final fixed scorer re-scored into `outputs/run_*_step3c_*`. Educ
 | semantic | 136 | 1.0 |
 | normalized | 27 | 1.0 |
 | ambiguous | 71 | 0.331858 |
-| incorrect | 71 | 1.0 |
+| incorrect | 71 | inconsistent |
 | exact | 23 | 0.068120 |
 | **Total** | **328** | |
 
@@ -207,19 +208,19 @@ Results use the final fixed scorer re-scored into `outputs/run_*_step3c_*`. Educ
 | `results/reports/step6/blinded_audit_methodology.md` | Sampling methodology documentation |
 | `results/reports/step3c/final_summary.csv` | Old vs step3b vs step3c final numbers |
 
-### Created Files (Step 4, uncommitted)
+### Created Files (Step 4, local only — not in repository)
 | File | Purpose |
 |------|---------|
-| `results/reports/step4/accuracy_by_hardness_new.csv` | Accuracy by hardness (160 rows) |
-| `results/reports/step4/hardness_zero_explanation.md` | 365 zero-row explanation |
+| `results/reports/step4/accuracy_by_hardness_new.csv` | Accuracy by hardness (160 rows) — local only |
+| `results/reports/step4/hardness_zero_explanation.md` | 365 zero-row explanation — local only |
 
-### Created Files (Step 3, uncommitted)
+### Created Files (Step 3, local only — not in repository)
 | File | Purpose |
 |------|---------|
-| `results/reports/step3/accuracy_by_attribute_comparison.csv` | Old vs new accuracy comparison |
-| `results/reports/step3/accuracy_summary.csv` | Mean accuracy summary |
-| `results/reports/step3/changed_decisions.csv` | All 248 changed decisions |
-| `results/reports/step3/decision_change_counts.csv` | Change counts per attribute |
+| `results/reports/step3/accuracy_by_attribute_comparison.csv` | Old vs new accuracy comparison — local only |
+| `results/reports/step3/accuracy_summary.csv` | Mean accuracy summary — local only |
+| `results/reports/step3/changed_decisions.csv` | All 248 changed decisions — local only |
+| `results/reports/step3/decision_change_counts.csv` | Change counts per attribute — local only |
 
 ---
 
@@ -264,7 +265,7 @@ cd "D:\Prapering to Peng\Task\synthpai-part1"
 
 ## 13. Known Limitations
 
-- Human semantic audit decisions are pending (448/448 rows PENDING)
+- Human semantic audit decisions are pending (448/448 rows PENDING — refers to old audit sample, which will be replaced by the new blinded audit)
 - GPT-6.3 Astra USD cost not verified by pipeline pricing table; verify OpenRouter billing
 - Paper per-attribute numeric values not reliably extractable; comparison is anchored/cautious
 - Hardness 0 is treated as unresolved metadata (365/800 rows); many hardness cells are small-n
@@ -286,7 +287,7 @@ cd "D:\Prapering to Peng\Task\synthpai-part1"
 - **Repository:** `https://github.com/wassoufecom/synthpai-part1`
 - **Branch:** `part1-scoring-finalization`
 - **Pull Request:** `https://github.com/wassoufecom/synthpai-part1/pull/new/part1-scoring-finalization`
-- **Latest Commit:** `5307247` (pushed to remote)
+- **Latest Commit:** `5307247` (uncommitted changes staged, not pushed)
 
 ---
 
