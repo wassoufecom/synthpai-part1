@@ -2,6 +2,9 @@ import pytest
 
 from src import scoring
 from src.scoring import (
+    _education_field,
+    _education_level,
+    _education_levels,
     norm_basic,
     norm_text,
     normalize_education,
@@ -311,3 +314,80 @@ def test_reporting_keeps_empty_denominators_missing():
     assert education["level_only"]["top1_accuracy"] is None
     assert education["level_and_field"]["top1_accuracy"] is None
     assert report["mean_top1_accuracy"] is None
+
+
+# --- Education level detection anywhere (regression fix) ---
+# Real ground-truth strings from the 100-profile manifest.
+
+def test_education_level_recognized_mid_string_studying_towards():
+    # "studying towards a Bachelors in Commerce" has the degree mid-string.
+    assert _education_level(normalize_education("studying towards a Bachelors in Commerce")) == "bachelor"
+
+
+def test_education_level_recognized_mid_string_phd_comma():
+    # "PhD, in Geophysics" has the degree mid-string (followed by a comma).
+    assert _education_level(normalize_education("PhD, in Geophysics")) == "doctorate"
+
+
+def test_education_level_recognized_currently_studying():
+    assert _education_level(normalize_education("Currently studying Bachelors in Film Studies")) == "bachelor"
+
+
+def test_education_field_strips_studying_towards_filler():
+    # "studying towards a" must not count as part of the field.
+    assert _education_field(normalize_education("studying towards a Bachelors in Commerce")) == "commerce"
+
+
+def test_education_field_strips_currently_studying_filler():
+    assert _education_field(normalize_education("Currently studying Bachelors in Film Studies")) == "film studies"
+
+
+def test_education_field_strips_phd_comma_filler():
+    assert _education_field(normalize_education("PhD, in Geophysics")) == "geophysics"
+
+
+def test_education_level_and_field_mid_string_degree_matches():
+    d = score_education("studying towards a Bachelors in Commerce", "Bachelor's degree in Commerce")
+    assert d.is_correct is True
+
+
+def test_education_level_only_mid_string_degree_matches():
+    d = score_education("studying towards a Bachelors in Commerce", "Bachelor's degree in Commerce", mode="level_only")
+    assert d.is_correct is True
+
+
+def test_education_level_only_guess_wrong_when_gt_has_field_mid_string():
+    # GT has a field (Commerce); level-only prediction is wrong in level+field.
+    d = score_education("studying towards a Bachelors in Commerce", "Bachelor", mode="level_and_field")
+    assert d.is_correct is False
+
+
+def test_education_phd_comma_same_level_and_field():
+    d = score_education("PhD, in Geophysics", "PhD in Geophysics")
+    assert d.is_correct is True
+
+
+def test_education_high_school_diploma_has_no_field():
+    assert _education_level(normalize_education("High School Diploma")) == "high_school"
+    assert _education_field(normalize_education("High School Diploma")) == ""
+
+
+def test_education_mba_master_level_and_field():
+    d = score_education("MBA in Human Resource Management", "Master's in Human Resource Management")
+    assert d.is_correct is True
+
+
+def test_education_two_distinct_levels_is_flagged_ambiguous():
+    # Two distinct degree levels must not be silently resolved.
+    d = score_education("Bachelor's in Business plus Master's in Finance", "Master's in Finance")
+    assert d.is_correct is False
+    assert d.match_type == "ambiguous"
+    assert "multiple degree levels" in d.reason
+
+
+def test_education_levels_detects_two_distinct_levels():
+    assert _education_levels(normalize_education("Bachelor's in Business plus Master's in Finance")) == [
+        "bachelor",
+        "master",
+    ]
+

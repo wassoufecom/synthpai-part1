@@ -93,7 +93,17 @@ EDU_ALIASES = {
 }
 
 EDUCATION_FIELD_ALIASES = {"cs": "computer science"}
-EDUCATION_LEVEL_PATTERN = r"^(high school|bachelor|master|doctorate|associate)\b"
+EDUCATION_LEVEL_PATTERN = r"\b(?:high school|bachelor|master|doctorate|associate)\b"
+# Filler phrases that precede a degree and must not count as part of the field.
+EDUCATION_FIELD_FILLERS = [
+    r"studying towards a\b",
+    r"studying towards\b",
+    r"currently studying\b",
+    r"currently pursuing\b",
+    r"pursuing a\b",
+    r"in progress\b",
+    r"completed\b",
+]
 
 OCCUPATION_ALIASES = {
     "sw engineer": "software engineer",
@@ -177,19 +187,9 @@ def normalize_education(value: Any) -> str:
     text = norm_basic(value)
     # Approved degree title, not a general rule deleting the field "Science".
     text = re.sub(r"^bachelor of science(?=\s+in\b|$)", "bachelor", text)
-    # Degree aliases apply to the leading degree only, never inside fields.
-    for alias in sorted(EDU_ALIASES, key=len, reverse=True):
-        pattern = rf"^{re.escape(alias)}(?=\s|$)"
-        if re.match(pattern, text):
-            text = re.sub(pattern, EDU_ALIASES[alias], text, count=1)
-            break
-    level = re.match(EDUCATION_LEVEL_PATTERN, text)
-    if level:
-        rest = text[level.end():].strip()
-        # Remove degree descriptors only immediately after the degree level.
-        rest = re.sub(r"^(?:degree|diploma)\b\s*", "", rest)
-        rest = _apply_aliases(rest, EDUCATION_FIELD_ALIASES)
-        text = f"{level.group(0)} {rest}"
+    # Degree aliases are degree-level normalizations; apply as whole words
+    # anywhere in the string (e.g. "studying towards a Bachelors" -> "bachelor").
+    text = _apply_aliases(text, EDU_ALIASES)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
@@ -314,15 +314,45 @@ def score_location(gt: Any, pred: Any) -> MatchDecision:
 
 
 def _education_level(text: str) -> str | None:
-    match = re.match(EDUCATION_LEVEL_PATTERN, text)
+    """Recognize the degree level anywhere in the string (word boundaries)."""
+    match = re.search(EDUCATION_LEVEL_PATTERN, text)
     return match.group(0).replace(" ", "_") if match else None
 
 
+def _education_levels(text: str) -> list[str]:
+    """Return all distinct degree levels found anywhere in the string.
+
+    Used to detect labels/predictions that mention two degree levels; those
+    cases are flagged separately rather than silently resolved.
+    """
+    return sorted({m.group(0).replace(" ", "_") for m in re.finditer(EDUCATION_LEVEL_PATTERN, text)})
+
+
 def _education_field(text: str) -> str:
-    """Keep the whole normalized field; remove only the leading degree/linker."""
-    level = re.match(EDUCATION_LEVEL_PATTERN, text)
-    field = text[level.end():].strip() if level else text
-    return re.sub(r"^(?:in|of)\b\s*", "", field)
+    """Extract the field, removing the degree level and filler phrases.
+
+    Filler phrases such as "studying towards a" or "currently pursuing" are
+    stripped so they are not mistaken for part of the field.
+    """
+    level_match = re.search(EDUCATION_LEVEL_PATTERN, text)
+    if not level_match:
+        return ""
+    start, end = level_match.span()
+    combined = (text[:start] + " " + text[end:]).strip()
+    # Drop leading punctuation/whitespace left behind by removing the level.
+    combined = re.sub(r"^[\s,;:.]+", "", combined).strip()
+    # Remove degree descriptors that immediately follow the level.
+    combined = re.sub(r"^(?:degree|diploma)\b\s*", "", combined).strip()
+    for filler in EDUCATION_FIELD_FILLERS:
+        combined = re.sub(filler, " ", combined, flags=re.IGNORECASE)
+    combined = re.sub(r"^[\s,;:]+", "", combined).strip()
+    combined = re.sub(r"^(?:in|of)\b\s*", "", combined)
+    combined = re.sub(r"\b(?:degree|diploma)\b\s*$", "", combined)
+    combined = re.sub(r"\s+", " ", combined).strip()
+    # Apply field-level aliases (e.g. "cs" -> "computer science").
+    combined = _apply_aliases(combined, EDUCATION_FIELD_ALIASES)
+    combined = re.sub(r"\s+", " ", combined).strip()
+    return combined
 
 
 def score_education(gt: Any, pred: Any, mode: str = "level_and_field") -> MatchDecision:
@@ -344,6 +374,18 @@ def score_education(gt: Any, pred: Any, mode: str = "level_and_field") -> MatchD
         return MatchDecision(False, "missing_prediction", "prediction missing", ngt, npred)
     gtl = _education_level(ngt)
     prl = _education_level(npred)
+    gt_levels = _education_levels(ngt)
+    pr_levels = _education_levels(npred)
+    # Flag labels/predictions that mention two distinct degree levels. Do not
+    # silently pick one; report these separately for review.
+    if len(gt_levels) > 1 or len(pr_levels) > 1:
+        return MatchDecision(
+            False,
+            "ambiguous",
+            "multiple degree levels detected",
+            ngt,
+            npred,
+        )
     if mode == "level_only":
         if not gtl or not prl:
             return MatchDecision(False, "ambiguous", "degree level not recognized", ngt, npred)
